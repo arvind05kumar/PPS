@@ -37,10 +37,10 @@ export function FeaturedGallery() {
   const marqueeDurationSec = Math.max(24, repeatedSet.length * 4.2);
 
   return (
-    <section id="portfolio" className="relative py-16 sm:py-24 lg:py-32 bg-[#101010] text-studio-ivory overflow-hidden">
+    <section id="portfolio" className="relative py-7 sm:py-9 lg:py-10 bg-[#101010] text-studio-ivory overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-7 space-y-2.5">
           <div className="inline-flex items-center gap-2 text-studio-gold">
             <Camera className="w-4 h-4" />
             <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
@@ -56,7 +56,7 @@ export function FeaturedGallery() {
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex items-center justify-center flex-wrap gap-2 sm:gap-3 mb-8 sm:mb-12">
+        <div className="flex items-center justify-center flex-wrap gap-2 sm:gap-3 mb-5 sm:mb-7">
           {siteConfig.portfolioCategories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (

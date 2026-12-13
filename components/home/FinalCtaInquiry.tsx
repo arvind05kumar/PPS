@@ -174,7 +174,7 @@ export function FinalCtaInquiry() {
   };
 
   return (
-    <section id="inquiry" className="relative py-16 sm:py-24 lg:py-32 bg-[#0d0d0d] text-studio-ivory overflow-hidden">
+    <section id="inquiry" className="relative py-7 sm:py-9 lg:py-10 bg-[#0d0d0d] text-studio-ivory overflow-hidden">
       {/* Background glow and subtle film texture */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[350px] sm:h-[500px] bg-studio-gold/5 blur-[120px] pointer-events-none" />
 

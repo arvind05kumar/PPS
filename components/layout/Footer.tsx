@@ -8,20 +8,17 @@ import { siteConfig } from "@/config/site";
 
 export function Footer() {
   return (
-    <footer className="relative bg-studio-dark text-studio-ivory border-t border-studio-border pt-12 pb-10 sm:pt-16 sm:pb-12 overflow-hidden">
+    <footer className="relative bg-studio-dark text-studio-ivory border-t border-studio-border pt-10 pb-8 sm:pt-12 sm:pb-10 overflow-hidden">
       {/* Decorative ambient gold glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-24 bg-studio-gold/5 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-studio-border">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pb-10 border-b border-studio-border">
           {/* Column 1: Brand & Owner */}
           <div className="space-y-4 min-w-0">
             <Logo variant="full" />
             <div className="pt-2 text-center md:text-left">
-              <p className="text-xs text-studio-ivoryMuted leading-relaxed">
-                Crafting timeless wedding sagas, cinematic love stories, and high-fashion heirloom portraits across Bihar and beyond.
-              </p>
-              <div className="mt-4 pt-3 border-t border-studio-border/60">
+              <div className="pt-3 border-t border-studio-border/60">
                 <span className="text-[10px] uppercase tracking-widest text-studio-gold font-sans font-semibold block">
                   Studio Founder & Lead Director
                 </span>
@@ -32,12 +29,30 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
+          {/* Column 2: Quick Links (Aligned with Navbar) */}
           <div className="space-y-4">
             <h3 className="font-serif text-lg tracking-wider text-studio-cream border-b border-studio-gold/20 pb-2">
-              Explore Portfolio
+              Quick Links
             </h3>
             <ul className="space-y-2.5 text-xs text-studio-ivoryMuted">
+              <li>
+                <Link href="/" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
+                  <span>Home</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
+              <li>
+                <Link href="/studio" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
+                  <span>Services</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
+                  <span>Gallery</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
               <li>
                 <Link href="/about" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
                   <span>About Us</span>
@@ -45,26 +60,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
-                  <span>Our Gallery</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/#films" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
-                  <span>Cinematic 4K Films</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/studio" className="hover:text-studio-gold transition-colors flex items-center justify-between group text-studio-gold font-medium">
-                  <span>Services</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-              </li>
-              <li>
                 <Link href="/contact" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
-                  <span>Contact / Save the Date</span>
+                  <span>Contact</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
-  variant?: "full" | "horizontal" | "mark" | "preloader";
+  variant?: "full" | "horizontal" | "compact" | "mark" | "preloader";
   className?: string;
   showLink?: boolean;
 }
@@ -42,6 +42,10 @@ export function Logo({ variant = "horizontal", className = "", showLink = true }
 
       {variant === "horizontal" && (
         <CroppedLogoArtwork className="w-32 sm:w-40 2xl:w-44" />
+      )}
+
+      {variant === "compact" && (
+        <CroppedLogoArtwork className="w-[88px] sm:w-28" />
       )}
 
       {variant === "full" && (

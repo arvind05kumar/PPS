@@ -12,10 +12,10 @@ export function ServicesShowcase() {
   ).filter((service): service is (typeof siteConfig.services)[number] => Boolean(service));
 
   return (
-    <section id="services" className="relative py-16 sm:py-24 lg:py-32 bg-studio-dark text-studio-ivory">
+    <section id="services" className="relative py-7 sm:py-9 lg:py-10 bg-studio-dark text-studio-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 space-y-2.5">
           <div className="inline-flex items-center gap-2 text-studio-gold">
             <Sparkles className="w-4 h-4" />
             <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
@@ -38,7 +38,7 @@ export function ServicesShowcase() {
         </div>
 
         {/* Link to remaining specialty & studio services */}
-        <div className="mt-10 sm:mt-12 text-center">
+        <div className="mt-6 sm:mt-8 text-center">
           <Link
             href="/studio#all-services"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-studio-gold/40 bg-studio-card hover:bg-studio-gold hover:text-studio-dark text-studio-gold text-xs uppercase font-sans font-semibold tracking-widest transition-all duration-300"
