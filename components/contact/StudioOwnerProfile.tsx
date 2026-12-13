@@ -19,13 +19,13 @@ export function StudioOwnerProfile() {
             <div className="relative mx-auto max-w-[260px] sm:max-w-sm lg:max-w-none">
               <div className="absolute -inset-2.5 sm:-inset-4 rounded-2xl border border-studio-gold/30 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 pointer-events-none" />
 
-              <ImageProtectionWrapper className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/80 aspect-[4/5] bg-studio-dark border border-studio-gold/25">
+              <ImageProtectionWrapper className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/80 aspect-[3/4] sm:aspect-[4/5] bg-studio-dark border border-studio-gold/25">
                 <Image
-                  src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1000&q=85"
+                  src="/images/Owner1.jpg"
                   alt={`${siteConfig.owner} - Founder & Proprietor, ${siteConfig.studioName}`}
                   fill
                   sizes="(max-width: 640px) 260px, (max-width: 1024px) 384px, 40vw"
-                  className="object-cover filter contrast-[1.06]"
+                  className="object-cover object-top filter contrast-[1.06]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 

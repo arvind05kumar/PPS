@@ -70,18 +70,18 @@ export function AboutSnippet() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="lg:col-span-5 relative"
           >
-            <div className="relative mx-auto max-w-[260px] sm:max-w-sm lg:max-w-none">
+            <div className="relative mx-auto max-w-[320px] sm:max-w-md lg:max-w-none">
               {/* Outer decorative gold frame offset */}
               <div className="absolute -inset-2.5 sm:-inset-4 rounded-2xl border border-studio-gold/30 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 pointer-events-none" />
 
-              {/* Main Image */}
-              <ImageProtectionWrapper className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/80 aspect-[4/5] bg-studio-dark">
+              {/* Main Studio Photo (4:3 natural aspect match for 1448x1086) */}
+              <ImageProtectionWrapper className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/80 aspect-[4/3] bg-studio-dark">
                 <Image
-                  src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1000&q=85"
-                  alt="Bhaskendra Prasad - Prasad Photo & Video Studio, Badi Khanjarpur"
+                  src="/images/Studio.png"
+                  alt="Prasad Photo & Video Studio, Badi Khanjarpur, Bhagalpur"
                   fill
-                  sizes="(max-width: 640px) 260px, (max-width: 1024px) 384px, 45vw"
-                  className="object-cover filter contrast-[1.08] hover:scale-105 transition-transform duration-700"
+                  sizes="(max-width: 640px) 320px, (max-width: 1024px) 448px, 45vw"
+                  className="object-cover filter contrast-[1.05] hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
@@ -93,10 +93,10 @@ export function AboutSnippet() {
                     </div>
                     <div>
                       <p className="font-serif text-sm font-semibold text-studio-cream">
-                        {siteConfig.owner}
+                        {siteConfig.studioName}
                       </p>
                       <p className="text-[11px] text-studio-ivoryMuted">
-                        Founder & Master Photographer
+                        {siteConfig.locationName}, {siteConfig.address.city}
                       </p>
                     </div>
                   </div>

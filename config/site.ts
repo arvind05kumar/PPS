@@ -1374,7 +1374,7 @@ export const siteConfig: SiteConfig = {
     name: "Bhaskendra Prasad",
     role: "Founder & Master Visual Director",
     experience: "16+ Years of Artistic Storytelling",
-    portraitUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85",
+    portraitUrl: "/images/Owner.png",
     quote: "Every click is a sacred trust placed in our hands by a family.",
     bio: "Since founding Prasad Photo & Video Studio in Badi Khanjarpur, Bhaskendra Prasad has dedicated over 16 years to preserving genuine human emotion. Blending patience during timeless wedding rituals with modern 4K cinema craft, he personally leads every milestone shoot and oversees final print curation.",
     specialties: ["Wedding Direction", "4K Cinematography", "Color Grading", "Heirloom Framing"],
