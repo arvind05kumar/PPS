@@ -40,10 +40,10 @@ export function ServicesShowcase() {
         {/* Link to remaining specialty & studio services */}
         <div className="mt-10 sm:mt-12 text-center">
           <Link
-            href="/studio#more-services"
+            href="/studio#all-services"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-studio-gold/40 bg-studio-card hover:bg-studio-gold hover:text-studio-dark text-studio-gold text-xs uppercase font-sans font-semibold tracking-widest transition-all duration-300"
           >
-            <span>View More Services &amp; Studio Details</span>
+            <span>View All Services</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

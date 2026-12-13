@@ -5,15 +5,12 @@ import { StudioHero } from "@/components/studio/StudioHero";
 import { siteConfig } from "@/config/site";
 
 const ServicesDetailed = dynamic(() => import("@/components/studio/ServicesDetailed").then((m) => m.ServicesDetailed));
-const MatrimonialSpotlight = dynamic(() => import("@/components/studio/MatrimonialSpotlight").then((m) => m.MatrimonialSpotlight));
-const OnlineCafeFilterableGrid = dynamic(() => import("@/components/studio/OnlineCafeFilterableGrid").then((m) => m.OnlineCafeFilterableGrid));
-const RateCardSection = dynamic(() => import("@/components/studio/RateCardSection").then((m) => m.RateCardSection));
 const FaqSection = dynamic(() => import("@/components/studio/FaqSection").then((m) => m.FaqSection));
 const StudioContactMap = dynamic(() => import("@/components/studio/StudioContactMap").then((m) => m.StudioContactMap));
 
 export const metadata: Metadata = {
-  title: `Studio Details & All Services | ${siteConfig.studioName}, Badi Khanjarpur`,
-  description: `Complete services of ${siteConfig.studioName} (Bhaskendra Photography) in Badi Khanjarpur, Bhagalpur. Wedding photography, 4K video, matrimonial portraits, custom frames, photo printing, Xerox & online cyber cafe services.`,
+  title: `Services | ${siteConfig.studioName}, Badi Khanjarpur`,
+  description: `Services of ${siteConfig.studioName} (Bhaskendra Photography) in Badi Khanjarpur, Bhagalpur. Wedding photography, 4K video, pre-wedding shoots, and matrimonial portraits.`,
   alternates: {
     canonical: "/studio",
   },
@@ -45,17 +42,8 @@ export default function StudioPage() {
       <StudioHero />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* All 6 Service Categories */}
+        {/* Additional Signature Services */}
         <ServicesDetailed />
-
-        {/* Dedicated Matrimonial Photography Block */}
-        <MatrimonialSpotlight />
-
-        {/* Searchable / Filterable Online Cafe Services */}
-        <OnlineCafeFilterableGrid />
-
-        {/* Mini Price List / Rate Card */}
-        <RateCardSection />
 
         {/* Frequently Asked Questions */}
         <FaqSection />

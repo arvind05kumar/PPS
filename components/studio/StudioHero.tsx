@@ -22,7 +22,7 @@ export function StudioHero() {
           </Link>
           <span>/</span>
           <span className="text-studio-cream">
-            Studio &amp; Complete Services
+            Services
           </span>
         </div>
 
@@ -62,22 +62,16 @@ export function StudioHero() {
             {/* Quick jump anchor links */}
             <div className="flex flex-wrap gap-2 pt-2">
               <a
-                href="#services-detailed"
+                href="#all-services"
                 className="px-3.5 py-1.5 rounded-full text-xs bg-studio-card border border-studio-border text-studio-ivoryMuted hover:text-studio-cream hover:border-studio-gold transition-colors"
               >
-                All 6 Categories ↓
+                All Services ↓
               </a>
               <a
-                href="#cafe"
+                href="#faqs"
                 className="px-3.5 py-1.5 rounded-full text-xs bg-studio-card border border-studio-border text-studio-ivoryMuted hover:text-studio-cream hover:border-studio-gold transition-colors"
               >
-                Online Cafe Services ↓
-              </a>
-              <a
-                href="#rates"
-                className="px-3.5 py-1.5 rounded-full text-xs bg-studio-card border border-studio-border text-studio-ivoryMuted hover:text-studio-cream hover:border-studio-gold transition-colors"
-              >
-                Price List / Rate Card ↓
+                FAQs ↓
               </a>
               <a
                 href="#contact-studio"

@@ -58,8 +58,8 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/studio" className="hover:text-studio-gold transition-colors flex items-center justify-between group text-studio-gold font-medium">
-                  <span>Studio Details & All Services</span>
-                  <span className="px-1.5 py-0.2 text-[9px] bg-studio-gold/20 text-studio-gold rounded">All</span>
+                  <span>Services</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>

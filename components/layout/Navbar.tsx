@@ -53,12 +53,11 @@ export function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const navLinks = [
+  const navLinks: { href: string; label: string; badge?: string }[] = [
     { href: "/", label: "Home" },
+    { href: "/studio", label: "Services" },
+    { href: "/#portfolio", label: "Gallery" },
     { href: "/about", label: "About Us" },
-    { href: "/#portfolio", label: "Portfolio" },
-    { href: "/#films", label: "Films" },
-    { href: "/studio", label: "Studio & Services", badge: "Shop" },
     { href: "/#inquiry", label: "Contact" },
   ];
 
