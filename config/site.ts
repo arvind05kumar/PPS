@@ -1,3 +1,19 @@
+export interface GalleryItem {
+  id: string;
+  title: string;
+  category: string;
+  imageUrl: string;
+  thumbnailUrl: string;
+  aspectRatio?: "tall" | "portrait" | "landscape" | "square" | "wide";
+  location?: string;
+  caption: string;
+}
+
+export interface GalleryPageCategory {
+  id: string;
+  label: string;
+}
+
 export interface SiteConfig {
   studioName: string;
   brandName: string;
@@ -62,16 +78,29 @@ export interface SiteConfig {
     id: string;
     labelEn: string;
   }[];
-  galleryItems: {
-    id: string;
+  galleryItems: GalleryItem[];
+  galleryPage: {
     title: string;
-    category: string;
-    imageUrl: string;
-    thumbnailUrl: string;
-    aspectRatio?: "portrait" | "landscape" | "square";
-    location?: string;
-    caption: string;
-  }[];
+    subtitle: string;
+    categories: GalleryPageCategory[];
+    heroShowcase: GalleryItem[];
+    items: GalleryItem[];
+  };
+  ownerProfile: {
+    name: string;
+    role: string;
+    experience: string;
+    portraitUrl: string;
+    quote: string;
+    bio: string;
+    specialties: string[];
+  };
+  aboutPhilosophy: {
+    mottoEyebrow: string;
+    mottoHeadline: string;
+    mottoSubline: string;
+    closingHeadline: string;
+  };
   weddingFilms: {
     id: string;
     title: string;
@@ -934,5 +963,427 @@ export const siteConfig: SiteConfig = {
     "2027-02-14",
     "2027-02-18",
   ],
+  galleryPage: {
+    title: "Our Gallery",
+    subtitle:
+      "Experience the perfect blend of creativity, emotion, and professionalism, capturing every celebration with timeless elegance and unmatched attention to detail.",
+    categories: [
+      { id: "all", label: "All" },
+      { id: "wedding", label: "Wedding" },
+      { id: "birthdays", label: "Birthdays" },
+      { id: "anniversaries", label: "Anniversaries" },
+      { id: "events", label: "Events" },
+      { id: "college-concerts", label: "College Concerts" },
+    ],
+    heroShowcase: [
+      {
+        id: "hero-1",
+        title: "Crimson Bridal Grace",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=75",
+        location: "Bhagalpur Palace",
+        caption: "Bridal portraiture draped in vermilion silk and timeless gold craftsmanship.",
+      },
+      {
+        id: "hero-2",
+        title: "Sacred Veil Ritual",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1788952138972-77f923c29a4c?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1788952138972-77f923c29a4c?auto=format&fit=crop&w=600&q=75",
+        location: "Royal Mandap",
+        caption: "Tender stillness as the groom adjusts the ceremonial bridal veil.",
+      },
+      {
+        id: "hero-3",
+        title: "Mandap Reverie",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=75",
+        location: "Grand Heritage Lawns",
+        caption: "Quiet devotion framed under warm golden chandelier light.",
+      },
+      {
+        id: "hero-4",
+        title: "Riverside Forever",
+        category: "anniversaries",
+        imageUrl: "https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1630526720753-aa4e71acf67d?auto=format&fit=crop&w=600&q=75",
+        location: "Ganga Banks",
+        caption: "Sunlit elegance by the water celebrating years of companionship.",
+      },
+      {
+        id: "hero-5",
+        title: "Royal Attire Portrait",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=600&q=75",
+        location: "Badi Khanjarpur",
+        caption: "Poise, heritage textiles, and regal editorial lighting.",
+      },
+      {
+        id: "hero-6",
+        title: "Sparklers & Midnight Cheer",
+        category: "birthdays",
+        imageUrl: "https://images.unsplash.com/photo-1602631985686-1bb0e6a8696e?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1602631985686-1bb0e6a8696e?auto=format&fit=crop&w=600&q=75",
+        location: "Family Courtyard",
+        caption: "Candid laughter surrounded by warm golden birthday sparklers.",
+      },
+      {
+        id: "hero-7",
+        title: "Golden Jubilee Dance",
+        category: "anniversaries",
+        imageUrl: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=600&q=75",
+        location: "Heritage Terrace",
+        caption: "An unhurried slow dance under fairy lights marking an anniversary milestone.",
+      },
+      {
+        id: "hero-8",
+        title: "Grand Ballroom Gala",
+        category: "events",
+        imageUrl: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=75",
+        location: "Town Convention Center",
+        caption: "Vibrant lighting and high-energy crowd moments captured cleanly.",
+      },
+      {
+        id: "hero-9",
+        title: "Campus Night Encore",
+        category: "college-concerts",
+        imageUrl: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=75",
+        location: "University Grounds",
+        caption: "Electrifying live performance silhouettes bathed in concert spotlights.",
+      },
+    ],
+    items: [
+      // --- WEDDING (6 distinct photos, varied aspect ratios) ---
+      {
+        id: "gal-wed-1",
+        title: "Vermilion Bridal Spotlight",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "tall",
+        location: "Raj Darbar, Bhagalpur",
+        caption: "Bridal heirloom lehenga, intricate kundan jewelry, and composed pre-jaymala serenity.",
+      },
+      {
+        id: "gal-wed-2",
+        title: "The Seven Sacred Pheras",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "landscape",
+        location: "Vedic Mandap",
+        caption: "Sacred vows circling the holy fire surrounded by showering rose petals.",
+      },
+      {
+        id: "gal-wed-3",
+        title: "Royal Courtyard Haldi",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "Badi Khanjarpur",
+        caption: "Warm sunlit blessings, fresh marigolds, and spontaneous family laughter.",
+      },
+      {
+        id: "gal-wed-4",
+        title: "Majestic Mandap Frame",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "wide",
+        location: "Heritage Banquet",
+        caption: "Crisp editorial composition capturing every ritual detail in rich cinematic tones.",
+      },
+      {
+        id: "gal-wed-5",
+        title: "Baraat Rhythm & Fireworks",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "square",
+        location: "Main Procession Avenue",
+        caption: "Nighttime dhol beats, sparklers, and joyful dancing under festive chandeliers.",
+      },
+      {
+        id: "gal-wed-6",
+        title: "Intricate Henna Story",
+        category: "wedding",
+        imageUrl: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "tall",
+        location: "Bride's Residence",
+        caption: "Macro portrait detailing bridal bangles, traditional patterns, and warm glow.",
+      },
+
+      // --- BIRTHDAYS (6 distinct photos, varied aspect ratios) ---
+      {
+        id: "gal-bday-1",
+        title: "Golden Candlelit Wishes",
+        category: "birthdays",
+        imageUrl: "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "Private Lounge, Bhagalpur",
+        caption: "Glowing birthday candles and heartfelt cheers around the celebration table.",
+      },
+      {
+        id: "gal-bday-2",
+        title: "Confetti & Balloon Soiree",
+        category: "birthdays",
+        imageUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "landscape",
+        location: "Skyline Party Deck",
+        caption: "Joyful pastel balloon arches styled for milestone birthday portraits.",
+      },
+      {
+        id: "gal-bday-3",
+        title: "Midnight Sparkler Celebration",
+        category: "birthdays",
+        imageUrl: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "tall",
+        location: "Garden Lawn",
+        caption: "Golden shimmer and bokeh lights as midnight cake cutting begins.",
+      },
+      {
+        id: "gal-bday-4",
+        title: "Signature Tiered Birthday Cake",
+        category: "birthdays",
+        imageUrl: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "square",
+        location: "Banquet Centerpiece",
+        caption: "Macro culinary framing highlighting custom party tablescape details.",
+      },
+      {
+        id: "gal-bday-5",
+        title: "Making a Birthday Wish",
+        category: "birthdays",
+        imageUrl: "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "wide",
+        location: "Family Residence",
+        caption: "Genuine surprise smiles surrounded by parents, cousins, and close friends.",
+      },
+      {
+        id: "gal-bday-6",
+        title: "Friends Toast Under Lights",
+        category: "birthdays",
+        imageUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "Rooftop Bistro",
+        caption: "Warm evening laughter, clinking glasses, and candid birthday memories.",
+      },
+
+      // --- ANNIVERSARIES (6 distinct photos, varied aspect ratios) ---
+      {
+        id: "gal-anniv-1",
+        title: "Sunset Horizon Embrace",
+        category: "anniversaries",
+        imageUrl: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "landscape",
+        location: "Ganga Waterfront",
+        caption: "Golden hour reflections celebrating a decade of shared love and warmth.",
+      },
+      {
+        id: "gal-anniv-2",
+        title: "Twilight Couple Walk",
+        category: "anniversaries",
+        imageUrl: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "tall",
+        location: "Heritage Promenade",
+        caption: "Quiet hand-in-hand stroll framed in soft romantic amber light.",
+      },
+      {
+        id: "gal-anniv-3",
+        title: "Silver Jubilee Chandelier Gala",
+        category: "anniversaries",
+        imageUrl: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "Grand Orchid Hall",
+        caption: "25th anniversary reception couple portrait bathed in chandelier gold.",
+      },
+      {
+        id: "gal-anniv-4",
+        title: "Evening Romance Silhouette",
+        category: "anniversaries",
+        imageUrl: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "wide",
+        location: "Garden Courtyard",
+        caption: "Effortless chemistry captured cleanly during an intimate anniversary shoot.",
+      },
+      {
+        id: "gal-anniv-5",
+        title: "Roses & Promise Details",
+        category: "anniversaries",
+        imageUrl: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "square",
+        location: "Candlelit Dinner Suite",
+        caption: "Fresh roses and warm tabletop styling honoring a special milestone evening.",
+      },
+      {
+        id: "gal-anniv-6",
+        title: "Floral Canopy Vow Renewal",
+        category: "anniversaries",
+        imageUrl: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "Botanical Terrace",
+        caption: "Lush white floral pavilion styled for an anniversary family gathering.",
+      },
+
+      // --- EVENTS (6 distinct photos, varied aspect ratios) ---
+      {
+        id: "gal-evt-1",
+        title: "Royal Banquet Tablescape",
+        category: "events",
+        imageUrl: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "wide",
+        location: "Imperial Hall, Bhagalpur",
+        caption: "Architectural wide-angle coverage of gala dining decor before guest arrival.",
+      },
+      {
+        id: "gal-evt-2",
+        title: "Annual Cultural Convention",
+        category: "events",
+        imageUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "City Auditorium",
+        caption: "Crisp stage documentation for keynote speakers, awards, and panel events.",
+      },
+      {
+        id: "gal-evt-3",
+        title: "Keynote Spotlight Session",
+        category: "events",
+        imageUrl: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "landscape",
+        location: "Business Summit Stage",
+        caption: "Sharp low-light event photography capturing engaged audience moments.",
+      },
+      {
+        id: "gal-evt-4",
+        title: "Golden Confetti Finale",
+        category: "events",
+        imageUrl: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "tall",
+        location: "Open Air Arena",
+        caption: "High-speed shutter action freezing golden confetti raining over celebration.",
+      },
+      {
+        id: "gal-evt-5",
+        title: "Chandelier Reception Evening",
+        category: "events",
+        imageUrl: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "square",
+        location: "Crystal Ballroom",
+        caption: "Elegant lighting ambience curated for formal family and corporate evenings.",
+      },
+      {
+        id: "gal-evt-6",
+        title: "Starlit Garden Reception",
+        category: "events",
+        imageUrl: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "Clubhouse Gardens",
+        caption: "Lush floral string lighting across an open-air evening community gala.",
+      },
+
+      // --- COLLEGE CONCERTS (6 distinct photos, varied aspect ratios) ---
+      {
+        id: "gal-conc-1",
+        title: "Campus Fest Mainstage Roar",
+        category: "college-concerts",
+        imageUrl: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "landscape",
+        location: "Annual College Cultural Fest",
+        caption: "Thousands of raised hands illuminated by sweeping concert stage beams.",
+      },
+      {
+        id: "gal-conc-2",
+        title: "Live Band Under Spotlights",
+        category: "college-concerts",
+        imageUrl: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "tall",
+        location: "Campus Amphitheater",
+        caption: "Dramatic rim lighting silhouettes during an electrifying rock night set.",
+      },
+      {
+        id: "gal-conc-3",
+        title: "Laser Haze & Youth Energy",
+        category: "college-concerts",
+        imageUrl: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "Engineering Fest Stage",
+        caption: "Vibrant blue-amber atmospheric haze capturing peak festival euphoria.",
+      },
+      {
+        id: "gal-conc-4",
+        title: "Headliner Stage Drop",
+        category: "college-concerts",
+        imageUrl: "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "wide",
+        location: "University Grounds",
+        caption: "Wide-angle panorama from backstage framing the entire roaring campus arena.",
+      },
+      {
+        id: "gal-conc-5",
+        title: "DJ Night Neon Pulse",
+        category: "college-concerts",
+        imageUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "square",
+        location: "Convocation Night Stage",
+        caption: "Crisp club-grade color capture bursting with dynamic lasers and confetti.",
+      },
+      {
+        id: "gal-conc-6",
+        title: "Acoustic & Encore Finale",
+        category: "college-concerts",
+        imageUrl: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85",
+        thumbnailUrl: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=80",
+        aspectRatio: "portrait",
+        location: "Festival Main Arena",
+        caption: "Unforgettable final chorus bathed in warm golden stage pyrotechnics.",
+      },
+    ],
+  },
+  ownerProfile: {
+    name: "Bhaskendra Prasad",
+    role: "Founder & Master Visual Director",
+    experience: "16+ Years of Artistic Storytelling",
+    portraitUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85",
+    quote: "Every click is a sacred trust placed in our hands by a family.",
+    bio: "Since founding Prasad Photo & Video Studio in Badi Khanjarpur, Bhaskendra Prasad has dedicated over 16 years to preserving genuine human emotion. Blending patience during timeless wedding rituals with modern 4K cinema craft, he personally leads every milestone shoot and oversees final print curation.",
+    specialties: ["Wedding Direction", "4K Cinematography", "Color Grading", "Heirloom Framing"],
+  },
+  aboutPhilosophy: {
+    mottoEyebrow: "Our Craft & Promise",
+    mottoHeadline: "Preserving the heartbeat of every blessing, smile, and celebration for generations to come.",
+    mottoSubline: "All Types of Photo Work — Guided by Light, Honesty & Warmth.",
+    closingHeadline: "Let's Make Memories",
+  },
 };
 

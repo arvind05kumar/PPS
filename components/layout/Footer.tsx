@@ -45,8 +45,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#portfolio" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
-                  <span>Royal Weddings</span>
+                <Link href="/gallery" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
+                  <span>Our Gallery</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>

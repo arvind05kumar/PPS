@@ -55,7 +55,7 @@ export function Navbar() {
   const navLinks: { href: string; label: string; badge?: string }[] = [
     { href: "/", label: "Home" },
     { href: "/studio", label: "Services" },
-    { href: "/#portfolio", label: "Gallery" },
+    { href: "/gallery", label: "Gallery" },
     { href: "/about", label: "About Us" },
     { href: "/contact", label: "Contact" },
   ];

@@ -4,13 +4,13 @@ import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, MapPin } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { GalleryItem } from "@/config/site";
 import { ImageProtectionWrapper } from "@/components/ui/Watermark";
 
 interface LightboxProps {
   isOpen: boolean;
   activeId: string | null;
-  items: typeof siteConfig.galleryItems;
+  items: GalleryItem[];
   onClose: () => void;
   onSelect: (id: string) => void;
 }
