@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
 
 export const alt = "Bhaskendra Photography | Prasad Photo & Video Studio";
 export const size = {
