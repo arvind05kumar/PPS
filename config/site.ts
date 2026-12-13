@@ -290,11 +290,7 @@ export const siteConfig: SiteConfig = {
   portfolioCategories: [
     { id: "all", labelEn: "All Highlights" },
     { id: "wedding", labelEn: "Weddings" },
-    { id: "pre-wedding", labelEn: "Pre-Wedding" },
-    { id: "haldi-mehndi", labelEn: "Haldi & Mehndi" },
-    { id: "matrimonial", labelEn: "Matrimonial" },
     { id: "events", labelEn: "Events" },
-    { id: "candid", labelEn: "Candid" },
   ],
   galleryItems: [
     {

@@ -44,7 +44,7 @@ export function FeaturedGallery() {
           <div className="inline-flex items-center gap-2 text-studio-gold">
             <Camera className="w-4 h-4" />
             <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
-              Portfolio Gallery
+              Our Work
             </span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-studio-ivory">
