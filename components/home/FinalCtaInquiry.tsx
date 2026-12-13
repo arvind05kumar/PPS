@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import confetti from "canvas-confetti";
 import {
   Calendar,
@@ -15,6 +15,15 @@ import {
 import { siteConfig } from "@/config/site";
 import { formatWhatsAppMessage } from "@/lib/utils";
 
+const SERVICE_QUERY_TO_EVENT_TYPE: Record<string, string> = {
+  "wedding-photography": "Wedding Photography & Film",
+  "cinematic-video": "Cinematic Video (4K)",
+  "pre-wedding": "Pre-Wedding Shoot",
+  "matrimonial-photography": "Matrimonial Photography",
+  videography: "Traditional Videography",
+  "event-coverage": "Event Photo & Video Coverage",
+};
+
 export function FinalCtaInquiry() {
   const [formData, setFormData] = useState({
     name: "",
@@ -24,6 +33,17 @@ export function FinalCtaInquiry() {
     city: "Bhagalpur",
     message: "",
   });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get("service");
+    if (serviceParam && SERVICE_QUERY_TO_EVENT_TYPE[serviceParam]) {
+      setFormData((prev) => ({
+        ...prev,
+        eventType: SERVICE_QUERY_TO_EVENT_TYPE[serviceParam],
+      }));
+    }
+  }, []);
 
   const [dateStatus, setDateStatus] = useState<"idle" | "available" | "booked">("idle");
   const [submitting, setSubmitting] = useState(false);

@@ -13,9 +13,29 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
-export function StudioContactMap({ showCtaCards = true }: { showCtaCards?: boolean }) {
+export function StudioContactMap({
+  showCtaCards = true,
+  showGetInTouchHeading = false,
+}: {
+  showCtaCards?: boolean;
+  showGetInTouchHeading?: boolean;
+}) {
   return (
     <section id="contact-studio" className="my-12 sm:my-20 space-y-8 sm:space-y-12">
+      {showGetInTouchHeading && (
+        <div className="text-center max-w-2xl mx-auto space-y-2 pt-4 border-t border-studio-border/60">
+          <div className="inline-flex items-center gap-2 text-studio-gold">
+            <MapPin className="w-4 h-4" />
+            <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
+              Studio Location
+            </span>
+          </div>
+          <h3 className="font-heading text-3xl sm:text-4xl text-studio-cream font-bold tracking-tight">
+            Get in Touch
+          </h3>
+        </div>
+      )}
+
       {/* 2 Big CTAs: Visit Our Studio & Book a Free Consultation */}
       {showCtaCards && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

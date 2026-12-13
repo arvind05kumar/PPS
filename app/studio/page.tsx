@@ -48,8 +48,8 @@ export default function StudioPage() {
         {/* Frequently Asked Questions */}
         <FaqSection />
 
-        {/* Map, Timings, Directions & CTAs */}
-        <StudioContactMap />
+        {/* Map, Timings, Directions & Get in Touch */}
+        <StudioContactMap showCtaCards={false} showGetInTouchHeading={true} />
       </div>
     </main>
   );

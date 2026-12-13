@@ -30,6 +30,7 @@ export function ServicesDetailed() {
             service={service}
             index={index}
             showDetailsLink={false}
+            cardHref={`/contact?service=${encodeURIComponent(service.id)}#inquiry`}
           />
         ))}
       </div>
