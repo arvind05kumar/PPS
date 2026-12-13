@@ -163,14 +163,6 @@ export function IntroPreloader() {
           <circle className="ps-flash" cx="672" cy="965" r="170" fill="url(#ps-g)" />
         </svg>
       </div>
-
-      <button
-        type="button"
-        onClick={() => setVisible(false)}
-        className="fixed bottom-5 right-5 z-10 px-4 py-1.5 rounded-full border border-white/30 bg-black/30 hover:bg-black/50 hover:border-studio-gold text-white/90 hover:text-studio-gold text-xs font-sans tracking-wider backdrop-blur-sm transition-colors cursor-pointer"
-      >
-        Skip
-      </button>
     </div>
   );
 }

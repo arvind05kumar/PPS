@@ -3,13 +3,11 @@ import dynamic from "next/dynamic";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { AudioProvider } from "@/components/providers/AudioProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { FontLoader } from "@/components/providers/FontLoader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { IntroPreloader } from "@/components/home/IntroPreloader";
 
 const ParticlesBackground = dynamic(
@@ -174,27 +172,22 @@ export default function RootLayout({
         <IntroPreloader />
         <FontLoader />
         <ThemeProvider>
-          <AudioProvider>
-            <SmoothScrollProvider>
-              {/* Top Golden Scroll-Progress Bar */}
-              <ScrollProgress />
+          <SmoothScrollProvider>
+            {/* Subtle Floating Ambient Bokeh Particles */}
+            <ParticlesBackground />
 
-              {/* Subtle Floating Ambient Bokeh Particles */}
-              <ParticlesBackground />
+            {/* Sticky Hide/Show Navbar with blur */}
+            <Navbar />
 
-              {/* Sticky Hide/Show Navbar with blur */}
-              <Navbar />
+            {/* Page Content */}
+            {children}
 
-              {/* Page Content */}
-              {children}
+            {/* Unified Brand Footer */}
+            <Footer />
 
-              {/* Unified Brand Footer */}
-              <Footer />
-
-              {/* Floating WhatsApp Quick Action with Alternate Call Button */}
-              <FloatingWhatsApp />
-            </SmoothScrollProvider>
-          </AudioProvider>
+            {/* Floating WhatsApp Quick Action with Alternate Call Button */}
+            <FloatingWhatsApp />
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

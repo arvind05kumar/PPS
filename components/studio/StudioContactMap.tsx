@@ -13,11 +13,12 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
-export function StudioContactMap() {
+export function StudioContactMap({ showCtaCards = true }: { showCtaCards?: boolean }) {
   return (
     <section id="contact-studio" className="my-12 sm:my-20 space-y-8 sm:space-y-12">
       {/* 2 Big CTAs: Visit Our Studio & Book a Free Consultation */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {showCtaCards && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* CTA 1: Visit Our Studio */}
         <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#1a1813] to-[#121212] border border-studio-gold/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5 sm:space-y-6 shadow-2xl">
           <div className="space-y-3">
@@ -72,6 +73,7 @@ export function StudioContactMap() {
           </div>
         </div>
       </div>
+      )}
 
       {/* Address & Embedded Google Maps Section */}
       <div className="rounded-2xl sm:rounded-3xl bg-studio-card border border-studio-border overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl">

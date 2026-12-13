@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, MessageSquare, MapPin, Sparkles } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { SoundToggle } from "@/components/ui/SoundToggle";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +57,7 @@ export function Navbar() {
     { href: "/studio", label: "Services" },
     { href: "/#portfolio", label: "Gallery" },
     { href: "/about", label: "About Us" },
-    { href: "/#inquiry", label: "Contact" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -113,8 +112,6 @@ export function Navbar() {
 
             {/* Desktop Action Controls */}
             <div className="hidden xl:flex items-center gap-2.5 2xl:gap-3 flex-shrink-0">
-              <SoundToggle />
-
               <a
                 href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=Namaste%20Bhaskendra%20Photography%2C%20I%20want%20to%20enquire%20about%20wedding%20coverage.`}
                 target="_blank"
@@ -122,13 +119,12 @@ export function Navbar() {
                 className="relative inline-flex items-center gap-1.5 px-4 2xl:px-5 py-2 rounded-full bg-gradient-to-r from-studio-gold to-studio-cream text-studio-dark font-sans text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider hover:shadow-[0_0_20px_rgba(201,162,75,0.4)] transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Book Your Date</span>
+                <span>Reach Us</span>
               </a>
             </div>
 
-            {/* Mobile Actions: SoundToggle & Hamburger (Visible below xl: 1280px) */}
+            {/* Mobile Actions: Hamburger (Visible below xl: 1280px) */}
             <div className="flex items-center gap-2 xl:hidden flex-shrink-0">
-              <SoundToggle />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}

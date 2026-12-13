@@ -33,7 +33,7 @@ export function AboutDetailsSections() {
 
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto">
             <Link
-              href="/#inquiry"
+              href="/contact"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-studio-gold via-[#dfbe6f] to-studio-gold text-studio-dark text-xs uppercase font-sans font-semibold tracking-widest hover:brightness-110 transition-all"
             >
               <MessageSquare className="w-3.5 h-3.5" />

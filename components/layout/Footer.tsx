@@ -63,8 +63,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#inquiry" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
-                  <span>Save the Date / Inquire</span>
+                <Link href="/contact" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
+                  <span>Contact / Save the Date</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
