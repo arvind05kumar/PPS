@@ -131,13 +131,6 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     const audio = audioRef.current;
     if (!audio) return;
 
-    // Preload audio buffer immediately
-    try {
-      audio.load();
-    } catch {
-      // ignore
-    }
-
     const events = [
       "scroll",
       "wheel",
@@ -231,7 +224,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       <audio
         ref={audioRef}
         loop
-        preload="auto"
+        preload="none"
         playsInline
         style={{
           position: "fixed",

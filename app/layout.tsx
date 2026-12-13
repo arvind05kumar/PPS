@@ -1,48 +1,21 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Playfair_Display,
-  Inter,
-  Great_Vibes,
-} from "next/font/google";
+import dynamic from "next/dynamic";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { AudioProvider } from "@/components/providers/AudioProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { FontLoader } from "@/components/providers/FontLoader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { CustomCursor } from "@/components/ui/CustomCursor";
-import { ParticlesBackground } from "@/components/ui/ParticlesBackground";
+import { IntroPreloader } from "@/components/home/IntroPreloader";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const greatVibes = Great_Vibes({
-  subsets: ["latin"],
-  variable: "--font-great-vibes",
-  weight: "400",
-  display: "swap",
-});
+const ParticlesBackground = dynamic(
+  () => import("@/components/ui/ParticlesBackground").then((m) => m.ParticlesBackground),
+  { ssr: false }
+);
 
 export const metadata: Metadata = {
   title: `${siteConfig.studioName} | ${siteConfig.brandName}, ${siteConfig.locationName}`,
@@ -66,6 +39,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: "/images/Prasad%20Studio%20(3).png",
+    shortcut: "/images/Prasad%20Studio%20(3).png",
+    apple: "/images/Prasad%20Studio%20(3).png",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -75,7 +53,7 @@ export const metadata: Metadata = {
     description: `All Types of Photo Work. Royal wedding photography, cinematic 4K video, matrimonial portraits, framing & cyber cafe services in Badi Khanjarpur.`,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&h=630&q=85",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: `${siteConfig.brandName} - Royal Indian Wedding Photography`,
@@ -86,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.studioName} | ${siteConfig.brandName}`,
     description: `Every Pheras. Every Smile. Every Memory. Cinematic wedding films & photo studio in ${siteConfig.locationName}.`,
-    images: ["https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&h=630&q=85"],
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -104,10 +82,12 @@ const jsonLd = {
     "@type": "Person",
     name: "Bhaskendra Prasad",
   },
-  image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a",
+  image: "https://bhaskendraphotography.com/opengraph-image",
   telephone: siteConfig.contact.primaryPhone,
   email: siteConfig.contact.email,
   priceRange: "₹₹",
+  sameAs: [siteConfig.contact.instagramUrl],
+  areaServed: ["Badi Khanjarpur", "Bhagalpur", "Bihar"],
   address: {
     "@type": "PostalAddress",
     streetAddress: siteConfig.address.line1,
@@ -180,44 +160,41 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`dark ${cormorant.variable} ${playfair.variable} ${inter.variable} ${greatVibes.variable}`}
-    >
+    <html lang="en" className="dark">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://images.unsplash.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="bg-studio-dark text-studio-ivory font-sans antialiased overflow-x-hidden selection:bg-studio-gold selection:text-studio-dark">
+        <IntroPreloader />
+        <FontLoader />
         <ThemeProvider>
-          <LanguageProvider>
-            <AudioProvider>
-              <SmoothScrollProvider>
-                {/* Top Golden Scroll-Progress Bar */}
-                <ScrollProgress />
+          <AudioProvider>
+            <SmoothScrollProvider>
+              {/* Top Golden Scroll-Progress Bar */}
+              <ScrollProgress />
 
-                {/* Subtle Floating Ambient Bokeh Particles */}
-                <ParticlesBackground />
+              {/* Subtle Floating Ambient Bokeh Particles */}
+              <ParticlesBackground />
 
-                {/* Desktop Dynamic Custom Cursor */}
-                <CustomCursor />
+              {/* Sticky Hide/Show Navbar with blur */}
+              <Navbar />
 
-                {/* Sticky Hide/Show Navbar with blur */}
-                <Navbar />
+              {/* Page Content */}
+              {children}
 
-                {/* Page Content */}
-                {children}
+              {/* Unified Brand Footer */}
+              <Footer />
 
-                {/* Unified Brand Footer */}
-                <Footer />
-
-                {/* Floating WhatsApp Quick Action with Alternate Call Button */}
-                <FloatingWhatsApp />
-              </SmoothScrollProvider>
-            </AudioProvider>
-          </LanguageProvider>
+              {/* Floating WhatsApp Quick Action with Alternate Call Button */}
+              <FloatingWhatsApp />
+            </SmoothScrollProvider>
+          </AudioProvider>
         </ThemeProvider>
       </body>
     </html>

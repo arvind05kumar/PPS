@@ -129,26 +129,26 @@ export function LightboxModal({
         {/* Previous Button */}
         <button
           onClick={handlePrev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-40 p-3 rounded-full bg-black/50 text-studio-ivory hover:text-studio-gold hover:bg-black/80 transition-all border border-studio-gold/20"
+          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-40 p-2 sm:p-3 rounded-full bg-black/60 text-studio-ivory hover:text-studio-gold hover:bg-black/80 transition-all border border-studio-gold/25"
           aria-label="Previous image"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
 
         {/* Next Button */}
         <button
           onClick={handleNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-40 p-3 rounded-full bg-black/50 text-studio-ivory hover:text-studio-gold hover:bg-black/80 transition-all border border-studio-gold/20"
+          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-40 p-2 sm:p-3 rounded-full bg-black/60 text-studio-ivory hover:text-studio-gold hover:bg-black/80 transition-all border border-studio-gold/25"
           aria-label="Next image"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
 
         {/* Center Image Container */}
-        <div className="relative w-full h-full max-w-6xl max-h-[80vh] mx-auto p-4 flex items-center justify-center">
+        <div className="relative w-full h-full max-w-6xl max-h-[65vh] sm:max-h-[80vh] mx-auto px-10 sm:px-14 py-4 flex items-center justify-center">
           <ImageProtectionWrapper className="relative w-full h-full flex items-center justify-center">
             <div
-              className={`relative w-full h-full max-h-[75vh] transition-transform duration-300 cursor-zoom-in ${
+              className={`relative w-full h-full max-h-[58vh] sm:max-h-[75vh] transition-transform duration-300 cursor-zoom-in ${
                 isZoomed ? "scale-125 cursor-zoom-out" : "scale-100"
               }`}
               onClick={() => setIsZoomed(!isZoomed)}

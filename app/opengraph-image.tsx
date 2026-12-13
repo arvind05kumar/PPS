@@ -39,46 +39,33 @@ export default async function Image() {
             padding: "40px",
           }}
         >
-          {/* Header Script */}
-          <div
-            style={{
-              color: "#e8d9a0",
-              fontSize: "26px",
-              letterSpacing: "4px",
-              marginBottom: "12px",
-              fontStyle: "italic",
-            }}
-          >
-            Jai Guru
-          </div>
-
           {/* Main Brand Title */}
           <div
             style={{
               color: "#f6efe6",
               fontSize: "64px",
               fontWeight: 400,
-              letterSpacing: "8px",
+              letterSpacing: "6px",
               textTransform: "uppercase",
               display: "flex",
               alignItems: "center",
               gap: "16px",
             }}
           >
-            BHASKENDRA
+            PRASAD
           </div>
 
           <div
             style={{
               color: "#c9a24b",
-              fontSize: "22px",
+              fontSize: "24px",
               letterSpacing: "10px",
               textTransform: "uppercase",
-              marginTop: "4px",
+              marginTop: "6px",
               fontWeight: 600,
             }}
           >
-            PHOTOGRAPHY
+            STUDIO
           </div>
 
           {/* Divider line */}

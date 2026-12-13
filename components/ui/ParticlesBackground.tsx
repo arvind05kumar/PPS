@@ -41,8 +41,25 @@ export function ParticlesBackground() {
     window.addEventListener("resize", handleResize);
 
     const colors = ["#e8d9a0", "#c9a24b", "#dfbe6f", "#f6efe6"];
-    const particleCount = Math.min(38, Math.floor(width / 40));
-    const particles: Particle[] = [];
+
+    // Pre-render one tiny sprite per color to avoid 2,000+ gradient allocations per second
+    const sprites = colors.map((color) => {
+      const sprite = document.createElement("canvas");
+      sprite.width = 24;
+      sprite.height = 24;
+      const sCtx = sprite.getContext("2d");
+      if (sCtx) {
+        const grad = sCtx.createRadialGradient(12, 12, 0, 12, 12, 12);
+        grad.addColorStop(0, color);
+        grad.addColorStop(1, "transparent");
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(0, 0, 24, 24);
+      }
+      return sprite;
+    });
+
+    const particleCount = Math.min(28, Math.floor(width / 55));
+    const particles: (Omit<Particle, "color"> & { spriteIdx: number })[] = [];
 
     for (let i = 0; i < particleCount; i++) {
       particles.push({
@@ -54,48 +71,43 @@ export function ParticlesBackground() {
         opacity: Math.random() * 0.5 + 0.1,
         maxOpacity: Math.random() * 0.6 + 0.2,
         growing: Math.random() > 0.5,
-        color: colors[Math.floor(Math.random() * colors.length)],
+        spriteIdx: Math.floor(Math.random() * sprites.length),
       });
     }
 
     const render = () => {
-      ctx.clearRect(0, 0, width, height);
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, width, height);
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.speedX;
-        p.y += p.speedY;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.speedX;
+          p.y += p.speedY;
 
-        // Pulse opacity softly
-        if (p.growing) {
-          p.opacity += 0.005;
-          if (p.opacity >= p.maxOpacity) p.growing = false;
-        } else {
-          p.opacity -= 0.005;
-          if (p.opacity <= 0.08) p.growing = true;
+          // Pulse opacity softly
+          if (p.growing) {
+            p.opacity += 0.005;
+            if (p.opacity >= p.maxOpacity) p.growing = false;
+          } else {
+            p.opacity -= 0.005;
+            if (p.opacity <= 0.08) p.growing = true;
+          }
+
+          // Wrap around boundaries
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const drawSize = p.size * 4;
+          ctx.globalAlpha = p.opacity;
+          ctx.drawImage(sprites[p.spriteIdx], p.x - drawSize / 2, p.y - drawSize / 2, drawSize, drawSize);
         }
 
-        // Wrap around boundaries
-        if (p.y < -10) {
-          p.y = height + 10;
-          p.x = Math.random() * width;
-        }
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-
-        // Draw soft glowing particle
-        ctx.beginPath();
-        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2);
-        gradient.addColorStop(0, p.color);
-        gradient.addColorStop(1, "transparent");
-
-        ctx.fillStyle = gradient;
-        ctx.globalAlpha = p.opacity;
-        ctx.arc(p.x, p.y, p.size * 2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = 1.0;
       }
-
-      ctx.globalAlpha = 1.0;
       animationFrameId = requestAnimationFrame(render);
     };
 

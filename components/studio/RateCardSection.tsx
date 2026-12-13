@@ -3,11 +3,8 @@
 import React from "react";
 import { Tag, Sparkles, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function RateCardSection() {
-  const { t } = useLanguage();
-
   return (
     <section id="rates" className="my-16 space-y-8">
       {/* Header */}
@@ -15,17 +12,14 @@ export function RateCardSection() {
         <div className="inline-flex items-center gap-2 text-studio-gold">
           <Tag className="w-4 h-4" />
           <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
-            {t("Studio Price List", "रेट कार्ड व शुल्क सूची")}
+            Studio Price List
           </span>
         </div>
-        <h3 className="font-serif text-3xl sm:text-4xl text-studio-cream font-light">
-          {t("Clear, Honest & Transparent Pricing", "स्पष्ट, उचित व पारदर्शी दरें")}
+        <h3 className="font-heading text-3xl sm:text-4xl text-studio-cream font-bold tracking-tight">
+          Clear, Honest &amp; Transparent Pricing
         </h3>
         <p className="text-xs sm:text-sm text-studio-ivoryMuted font-light">
-          {t(
-            "All rates are editable and standardized. Bulk quantities and custom frames available upon request.",
-            "सभी मानक सेवाओं की दरें नीचे दी गई हैं। थोक कार्य व विशेष साइज के लिए छूट उपलब्ध है।"
-          )}
+          All rates are editable and standardized. Bulk quantities and custom frames available upon request.
         </p>
       </div>
 
@@ -73,7 +67,7 @@ export function RateCardSection() {
           className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-studio-gold hover:bg-studio-cream text-studio-dark font-sans text-xs font-bold uppercase tracking-widest transition-all shadow-md"
         >
           <MessageCircle className="w-4 h-4 fill-studio-dark" />
-          <span>{t("Inquire on WhatsApp for Custom Size", "कस्टम साइज व ऑर्डर के लिए व्हाट्सएप करें")}</span>
+          <span>Inquire on WhatsApp for Custom Size</span>
         </a>
       </div>
     </section>

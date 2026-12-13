@@ -6,15 +6,12 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, MessageSquare, MapPin, Sparkles } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { SoundToggle } from "@/components/ui/SoundToggle";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -57,13 +54,12 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { href: "/", label: t("Home", "होम") },
-    { href: "/#portfolio", label: t("Portfolio", "पोर्टफोलियो") },
-    { href: "/#wedding-story", label: t("Wedding Story", "वेडिंग स्टोरी") },
-    { href: "/#films", label: t("Films", "फ़िल्में") },
-    { href: "/#packages", label: t("Packages", "पैकेज") },
-    { href: "/studio", label: t("Studio & Services", "स्टूडियो व सेवाएं"), badge: "Shop" },
-    { href: "/#inquiry", label: t("Contact", "संपर्क") },
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About Us" },
+    { href: "/#portfolio", label: "Portfolio" },
+    { href: "/#films", label: "Films" },
+    { href: "/studio", label: "Studio & Services", badge: "Shop" },
+    { href: "/#inquiry", label: "Contact" },
   ];
 
   return (
@@ -73,8 +69,8 @@ export function Navbar() {
           "fixed top-0 left-0 right-0 z-40 transition-all duration-300",
           isVisible ? "translate-y-0" : "-translate-y-full",
           isScrolled
-            ? "bg-studio-dark/90 backdrop-blur-md border-b border-studio-gold/15 py-3 shadow-lg shadow-black/30"
-            : "bg-gradient-to-b from-black/80 via-black/40 to-transparent py-5"
+            ? "bg-studio-dark/90 backdrop-blur-md border-b border-studio-gold/15 py-2.5 sm:py-3 shadow-lg shadow-black/30"
+            : "bg-gradient-to-b from-black/80 via-black/40 to-transparent py-3.5 sm:py-5"
         )}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -119,7 +115,6 @@ export function Navbar() {
             {/* Desktop Action Controls */}
             <div className="hidden xl:flex items-center gap-2.5 2xl:gap-3 flex-shrink-0">
               <SoundToggle />
-              <LanguageToggle />
 
               <a
                 href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=Namaste%20Bhaskendra%20Photography%2C%20I%20want%20to%20enquire%20about%20wedding%20coverage.`}
@@ -128,13 +123,13 @@ export function Navbar() {
                 className="relative inline-flex items-center gap-1.5 px-4 2xl:px-5 py-2 rounded-full bg-gradient-to-r from-studio-gold to-studio-cream text-studio-dark font-sans text-[11px] 2xl:text-xs font-semibold uppercase tracking-wider hover:shadow-[0_0_20px_rgba(201,162,75,0.4)] transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{t("Book Your Date", "तारीख बुक करें")}</span>
+                <span>Book Your Date</span>
               </a>
             </div>
 
-            {/* Mobile Actions: Language & Hamburger (Visible below xl: 1280px) */}
-            <div className="flex items-center gap-1.5 sm:gap-2 xl:hidden flex-shrink-0">
-              <LanguageToggle />
+            {/* Mobile Actions: SoundToggle & Hamburger (Visible below xl: 1280px) */}
+            <div className="flex items-center gap-2 xl:hidden flex-shrink-0">
+              <SoundToggle />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}

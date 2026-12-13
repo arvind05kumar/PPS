@@ -1,17 +1,26 @@
 import React from "react";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { StudioHero } from "@/components/studio/StudioHero";
-import { ServicesDetailed } from "@/components/studio/ServicesDetailed";
-import { MatrimonialSpotlight } from "@/components/studio/MatrimonialSpotlight";
-import { OnlineCafeFilterableGrid } from "@/components/studio/OnlineCafeFilterableGrid";
-import { RateCardSection } from "@/components/studio/RateCardSection";
-import { FaqSection } from "@/components/studio/FaqSection";
-import { StudioContactMap } from "@/components/studio/StudioContactMap";
 import { siteConfig } from "@/config/site";
+
+const ServicesDetailed = dynamic(() => import("@/components/studio/ServicesDetailed").then((m) => m.ServicesDetailed));
+const MatrimonialSpotlight = dynamic(() => import("@/components/studio/MatrimonialSpotlight").then((m) => m.MatrimonialSpotlight));
+const OnlineCafeFilterableGrid = dynamic(() => import("@/components/studio/OnlineCafeFilterableGrid").then((m) => m.OnlineCafeFilterableGrid));
+const RateCardSection = dynamic(() => import("@/components/studio/RateCardSection").then((m) => m.RateCardSection));
+const FaqSection = dynamic(() => import("@/components/studio/FaqSection").then((m) => m.FaqSection));
+const StudioContactMap = dynamic(() => import("@/components/studio/StudioContactMap").then((m) => m.StudioContactMap));
 
 export const metadata: Metadata = {
   title: `Studio Details & All Services | ${siteConfig.studioName}, Badi Khanjarpur`,
   description: `Complete services of ${siteConfig.studioName} (Bhaskendra Photography) in Badi Khanjarpur, Bhagalpur. Wedding photography, 4K video, matrimonial portraits, custom frames, photo printing, Xerox & online cyber cafe services.`,
+  alternates: {
+    canonical: "/studio",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: `${siteConfig.studioName} | Bhaskendra Photography, Badi Khanjarpur`,
     description: `All Types of Photo Work: Wedding photography, cinematography, custom frames, passport photos, and online cafe services.`,
@@ -19,6 +28,14 @@ export const metadata: Metadata = {
     siteName: siteConfig.brandName,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.studioName} - All Studio Services`,
+      },
+    ],
   },
 };
 

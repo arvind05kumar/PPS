@@ -5,27 +5,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { Camera, MapPin, Sparkles, Phone, ArrowDown } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ShopTimingsBadge } from "@/components/studio/ShopTimingsBadge";
 import { ImageProtectionWrapper } from "@/components/ui/Watermark";
 
 export function StudioHero() {
-  const { t } = useLanguage();
-
   return (
-    <section className="relative pt-32 pb-20 bg-studio-dark text-studio-ivory overflow-hidden">
+    <section className="relative pt-24 pb-12 sm:pt-32 sm:pb-20 bg-studio-dark text-studio-ivory overflow-hidden">
       {/* Decorative ambient lighting */}
-      <div className="absolute top-10 right-1/4 w-[500px] h-[500px] bg-studio-gold/5 blur-[120px] pointer-events-none" />
+      <div className="absolute top-10 right-1/4 w-full max-w-[500px] h-[300px] sm:h-[500px] bg-studio-gold/5 blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Breadcrumb / Category */}
         <div className="flex items-center gap-2 text-xs text-studio-gold uppercase tracking-widest font-semibold mb-4">
           <Link href="/" className="hover:text-studio-cream transition-colors">
-            {t("Home", "होम")}
+            Home
           </Link>
           <span>/</span>
           <span className="text-studio-cream">
-            {t("Studio & Complete Services", "स्टूडियो व समस्त सेवाएं")}
+            Studio &amp; Complete Services
           </span>
         </div>
 
@@ -34,19 +31,16 @@ export function StudioHero() {
           <div className="lg:col-span-7 space-y-6">
             <ShopTimingsBadge />
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-light text-studio-ivory leading-tight break-words">
+            <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-studio-ivory leading-tight break-words">
               {siteConfig.studioName}
             </h1>
 
             <p className="text-base sm:text-lg text-studio-gold font-serif italic">
-              &ldquo;{siteConfig.tagline}&rdquo; — {siteConfig.taglineHindi}
+              &ldquo;{siteConfig.tagline}&rdquo;
             </p>
 
             <p className="text-sm sm:text-base text-studio-ivoryMuted font-light leading-relaxed max-w-2xl">
-              {t(
-                `Founded and directed by ${siteConfig.owner}, our Badi Khanjarpur studio is a one-stop sanctuary for world-class wedding cinematography, portrait photography, custom Italian framing, fine-art printing, and everyday digital cyber-cafe utility services.`,
-                `${siteConfig.owner} द्वारा संचालित यह प्रतिष्ठान ${siteConfig.locationName} में विश्वस्तरीय विवाह वीडियोग्राफी, भव्य फोटोग्राफी, इटैलियन फ्रेम निर्माण, फोटो लैब प्रिंटिंग और ऑनलाइन डिजिटल कैफे सेवाओं का संपूर्ण केंद्र है।`
-              )}
+              {`Founded and directed by ${siteConfig.owner}, our Badi Khanjarpur studio is a one-stop sanctuary for world-class wedding cinematography, portrait photography, custom Italian framing, fine-art printing, and everyday digital cyber-cafe utility services.`}
             </p>
 
             {/* Quick stats / highlights */}
@@ -94,23 +88,23 @@ export function StudioHero() {
             </div>
           </div>
 
-          {/* Right Column: Studio Shop / Master Photographer Showcase */}
+          {/* Right Column: Studio Shop / Master Photographer Showcase (compact on mobile) */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="absolute -inset-3 rounded-3xl border border-studio-gold/25 translate-x-3 translate-y-3 pointer-events-none" />
+            <div className="relative mx-auto max-w-[260px] sm:max-w-sm lg:max-w-none">
+              <div className="absolute -inset-2.5 sm:-inset-3 rounded-3xl border border-studio-gold/25 translate-x-2.5 translate-y-2.5 sm:translate-x-3 sm:translate-y-3 pointer-events-none" />
 
               <ImageProtectionWrapper className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-studio-dark shadow-2xl border border-studio-gold/30">
                 <Image
                   src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85"
                   alt="Studio Gear & Team at Prasad Photo & Video Studio"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  sizes="(max-width: 640px) 260px, (max-width: 1024px) 384px, 40vw"
                   className="object-cover filter contrast-[1.08]"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-studio-dark/85 backdrop-blur-md border border-studio-gold/30">
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 p-3 sm:p-4 rounded-2xl bg-studio-dark/85 backdrop-blur-md border border-studio-gold/30">
                   <p className="font-serif text-base text-studio-cream font-medium">
                     {siteConfig.owner}
                   </p>

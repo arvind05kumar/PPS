@@ -13,12 +13,9 @@ import {
   Heart,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 import { formatWhatsAppMessage } from "@/lib/utils";
 
 export function FinalCtaInquiry() {
-  const { t } = useLanguage();
-
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -32,8 +29,72 @@ export function FinalCtaInquiry() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const partyColors = [
+    "#ff2e63",
+    "#08d9d6",
+    "#ffde59",
+    "#a855f7",
+    "#22c55e",
+    "#f97316",
+    "#3b82f6",
+    "#c9a24b",
+  ];
+
+  const triggerPartyPop = (inputEl?: HTMLInputElement | null) => {
+    try {
+      let originX = 0.5;
+      let originY = 0.7;
+
+      if (inputEl && typeof window !== "undefined") {
+        const rect = inputEl.getBoundingClientRect();
+        originX = Math.min(0.95, Math.max(0.05, (rect.left + rect.width / 2) / window.innerWidth));
+        originY = Math.min(0.95, Math.max(0.1, (rect.top + rect.height / 2) / window.innerHeight));
+      }
+
+      confetti({
+        particleCount: 90,
+        spread: 95,
+        startVelocity: 42,
+        origin: { x: originX, y: originY },
+        colors: partyColors,
+        zIndex: 9999,
+      });
+
+      confetti({
+        particleCount: 55,
+        angle: 60,
+        spread: 70,
+        startVelocity: 55,
+        origin: { x: 0.1, y: 0.85 },
+        colors: partyColors,
+        zIndex: 9999,
+      });
+
+      confetti({
+        particleCount: 55,
+        angle: 120,
+        spread: 70,
+        startVelocity: 55,
+        origin: { x: 0.9, y: 0.85 },
+        colors: partyColors,
+        zIndex: 9999,
+      });
+
+      setTimeout(() => {
+        confetti({
+          particleCount: 50,
+          spread: 120,
+          scalar: 1.15,
+          origin: { x: originX, y: Math.max(0.1, originY - 0.08) },
+          colors: partyColors,
+          zIndex: 9999,
+        });
+      }, 180);
+    } catch {}
+  };
+
   // Check date against booked dates config
-  const handleDateChange = (selectedDate: string) => {
+  const handleDateChange = (selectedDate: string, inputEl?: HTMLInputElement | null) => {
     setFormData((prev) => ({ ...prev, eventDate: selectedDate }));
     if (!selectedDate) {
       setDateStatus("idle");
@@ -45,14 +106,7 @@ export function FinalCtaInquiry() {
       setDateStatus("booked");
     } else {
       setDateStatus("available");
-      try {
-        confetti({
-          particleCount: 40,
-          spread: 60,
-          origin: { y: 0.8 },
-          colors: ["#c9a24b", "#e8d9a0", "#f6efe6"],
-        });
-      } catch {}
+      triggerPartyPop(inputEl);
     }
   };
 
@@ -100,30 +154,27 @@ export function FinalCtaInquiry() {
   };
 
   return (
-    <section id="inquiry" className="relative py-24 sm:py-32 bg-[#0d0d0d] text-studio-ivory overflow-hidden">
+    <section id="inquiry" className="relative py-16 sm:py-24 lg:py-32 bg-[#0d0d0d] text-studio-ivory overflow-hidden">
       {/* Background glow and subtle film texture */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-studio-gold/5 blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[350px] sm:h-[500px] bg-studio-gold/5 blur-[120px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Left Column: Dramatic Copy & Contact Info */}
           <div className="lg:col-span-5 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 text-studio-gold">
               <Sparkles className="w-4 h-4" />
               <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
-                {t("Let's Connect", "शुभ शुरुआत")}
+                Let&apos;s Connect
               </span>
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-5xl font-light text-studio-ivory leading-tight">
-              {t("Let's Create Your Forever Story", "आइए रचें आपकी अमर वैवाहिक कहानी")}
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-studio-ivory leading-tight">
+              Let&apos;s Create Your Forever Story
             </h2>
 
             <p className="text-sm sm:text-base text-studio-ivoryMuted font-light leading-relaxed">
-              {t(
-                "Dates for auspicious wedding seasons fill up months in advance. Share your celebration details or pick your date to verify availability instantly.",
-                "शुभ लग्न की तिथियां कई महीने पहले आरक्षित हो जाती हैं। अपनी शादी या उत्सव की तारीख दर्ज करें और तत्काल उपलब्धता जांचें।"
-              )}
+              Dates for auspicious wedding seasons fill up months in advance. Share your celebration details or pick your date to verify availability instantly.
             </p>
 
             {/* Quick Contact & Studio Timings Cards */}
@@ -182,14 +233,14 @@ export function FinalCtaInquiry() {
 
           {/* Right Column: Date Checker + Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="relative bg-studio-card/90 border border-studio-gold/40 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-md">
+            <div className="relative bg-studio-card/90 border border-studio-gold/40 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl backdrop-blur-md">
               <div className="mb-6 flex items-center justify-between border-b border-studio-border pb-4">
                 <div>
                   <h3 className="font-serif text-xl sm:text-2xl text-studio-cream">
-                    {t("Check Date & Inquire", "तारीख उपलब्धता व पूछताछ")}
+                    Check Date &amp; Inquire
                   </h3>
                   <p className="text-xs text-studio-ivoryMuted">
-                    {t("Instant WhatsApp confirmation", "तुरंत व्हाट्सएप व फोन पर उत्तर")}
+                    Instant WhatsApp confirmation
                   </p>
                 </div>
                 <div className="w-8 h-8 rounded-full bg-studio-gold/10 flex items-center justify-center text-studio-gold">
@@ -203,13 +254,10 @@ export function FinalCtaInquiry() {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h4 className="font-serif text-2xl text-studio-cream">
-                    {t("Thank You! Redirecting to WhatsApp...", "धन्यवाद! व्हाट्सएप पर ले जाया जा रहा है...")}
+                    Thank You! Redirecting to WhatsApp...
                   </h4>
                   <p className="text-xs text-studio-ivoryMuted max-w-sm mx-auto">
-                    {t(
-                      "Your wedding details have been compiled. Master artist Bhaskendra Prasad will review and connect with you directly.",
-                      "आपकी जानकारी दर्ज हो गई है। भास्केंद्र प्रसाद जी आपसे जल्द ही संपर्क करेंगे।"
-                    )}
+                    Your wedding details have been compiled. Master artist Bhaskendra Prasad will review and connect with you directly.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -224,7 +272,7 @@ export function FinalCtaInquiry() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
-                        {t("Your Name", "आपका नाम")} *
+                        Your Name *
                       </label>
                       <input
                         type="text"
@@ -238,7 +286,7 @@ export function FinalCtaInquiry() {
 
                     <div>
                       <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
-                        {t("WhatsApp Number", "व्हाट्सएप / फोन नंबर")} *
+                        WhatsApp Number *
                       </label>
                       <input
                         type="tel"
@@ -255,7 +303,7 @@ export function FinalCtaInquiry() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
-                        {t("Service Required", "सेवा का प्रकार")}
+                        Service Required
                       </label>
                       <select
                         value={formData.eventType}
@@ -274,7 +322,7 @@ export function FinalCtaInquiry() {
 
                     <div>
                       <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
-                        {t("Event City / Venue", "शहर / वेन्यू")}
+                        Event City / Venue
                       </label>
                       <input
                         type="text"
@@ -291,18 +339,18 @@ export function FinalCtaInquiry() {
                     <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-studio-gold" />
-                        <span>{t("Select Wedding / Event Date", "तारीख चुनें (उपलब्धता जांच)")}</span>
+                        <span>Select Wedding / Event Date</span>
                       </span>
                       {dateStatus === "available" && (
                         <span className="text-[10px] text-emerald-400 flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
-                          <span>{t("Date Available! 🎉", "तारीख उपलब्ध है!")}</span>
+                          <span>Date Available! 🎉</span>
                         </span>
                       )}
                       {dateStatus === "booked" && (
                         <span className="text-[10px] text-amber-400 flex items-center gap-1">
                           <AlertCircle className="w-3 h-3" />
-                          <span>{t("High Demand / Limited Slots", "व्यस्त लग्न तिथि")}</span>
+                          <span>High Demand / Limited Slots</span>
                         </span>
                       )}
                     </label>
@@ -310,8 +358,8 @@ export function FinalCtaInquiry() {
                     <input
                       type="date"
                       value={formData.eventDate}
-                      onChange={(e) => handleDateChange(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm"
+                      onChange={(e) => handleDateChange(e.target.value, e.currentTarget)}
+                      className="w-full min-w-0 px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm"
                     />
 
                     {/* Date Status Banner */}
@@ -319,10 +367,7 @@ export function FinalCtaInquiry() {
                       <div className="mt-2 p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                         <span>
-                          {t(
-                            "Great news! Our lead crew is currently available on this date. Lock your slot early.",
-                            "शुभ समाचार! इस तिथि पर हमारी टीम उपलब्ध है। शीघ्र अपनी तारीख बुक करें।"
-                          )}
+                          Great news! Our lead crew is currently available on this date. Lock your slot early.
                         </span>
                       </div>
                     )}
@@ -330,10 +375,7 @@ export function FinalCtaInquiry() {
                       <div className="mt-2 p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2">
                         <AlertCircle className="w-4 h-4 flex-shrink-0" />
                         <span>
-                          {t(
-                            "This date is an auspicious Muhurat with limited remaining slots. Please inquire via WhatsApp immediately.",
-                            "इस तिथि पर अत्यंत व्यस्तता है। कृपया तुरंत व्हाट्सएप पर संपर्क कर उपलब्धता सुनिश्चित करें।"
-                          )}
+                          This date is an auspicious Muhurat with limited remaining slots. Please inquire via WhatsApp immediately.
                         </span>
                       </div>
                     )}
@@ -342,7 +384,7 @@ export function FinalCtaInquiry() {
                   {/* Message / Notes */}
                   <div>
                     <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
-                      {t("Special Notes / Ritual Details", "अतिरिक्त जानकारी या रस्में")}
+                      Special Notes / Ritual Details
                     </label>
                     <textarea
                       rows={3}
@@ -360,21 +402,18 @@ export function FinalCtaInquiry() {
                     className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-studio-goldLight via-studio-gold to-studio-cream hover:opacity-95 text-studio-dark font-sans text-xs sm:text-sm font-bold uppercase tracking-widest shadow-xl hover:shadow-[0_0_25px_rgba(201,162,75,0.4)] transition-all flex items-center justify-center gap-2.5 disabled:opacity-50"
                   >
                     {submitting ? (
-                      <span>{t("Processing...", "कृपया प्रतीक्षा करें...")}</span>
+                      <span>Processing...</span>
                     ) : (
                       <>
                         <MessageSquare className="w-4 h-4 fill-studio-dark" />
-                        <span>{t("Submit Inquiry via WhatsApp", "व्हाट्सएप पर जानकारी भेजें")}</span>
+                        <span>Submit Inquiry via WhatsApp</span>
                         <Send className="w-4 h-4" />
                       </>
                     )}
                   </button>
 
                   <p className="text-[11px] text-center text-studio-ivoryMuted/70 pt-1">
-                    {t(
-                      "No spam ever. We respect your sacred family occasions.",
-                      "आपकी गोपनीयता और सम्मान हमारी सर्वोच्च प्राथमिकता है।"
-                    )}
+                    No spam ever. We respect your sacred family occasions.
                   </p>
                 </form>
               )}

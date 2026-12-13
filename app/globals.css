@@ -1,9 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  --font-heading: 'Gullying', 'Santrio', 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-great-vibes: 'Great Vibes', cursive;
   --background: #0e0e0e;
   --foreground: #f6efe6;
   --card-bg: #141414;
@@ -17,6 +21,10 @@ html:not(.dark) {
   --card-bg: #f4ece1;
   --card-border: #e3d3c2;
   --accent-gold: #9e792a;
+}
+
+html {
+  overflow-x: hidden;
 }
 
 body {
@@ -89,6 +97,187 @@ body {
 @keyframes shine {
   to {
     background-position: 200% center;
+  }
+}
+
+@keyframes whatsapp-vibrate {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  15% {
+    transform: translate3d(-2px, -2px, 0) rotate(-6deg) scale(1.04);
+  }
+  30% {
+    transform: translate3d(2px, 1px, 0) rotate(6deg) scale(1.07);
+  }
+  45% {
+    transform: translate3d(-2px, 1px, 0) rotate(-5deg) scale(1.04);
+  }
+  60% {
+    transform: translate3d(2px, -2px, 0) rotate(5deg) scale(1.06);
+  }
+  75% {
+    transform: translate3d(-1px, 2px, 0) rotate(-3deg) scale(1.03);
+  }
+  90% {
+    transform: translate3d(1px, -1px, 0) rotate(3deg) scale(1.02);
+  }
+}
+
+.animate-whatsapp-vibrate {
+  animation: whatsapp-vibrate 0.75s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Prasad Studio Opening Intro Animation (fast ~2.6s + transparent glass backdrop) */
+@keyframes ps-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes ps-bar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ps-cam {
+  from {
+    transform: translateX(250px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ps-n {
+  from {
+    opacity: 0;
+    transform: translateX(-90px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ps-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ps-fade {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ps-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes ps-sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(1600px);
+  }
+}
+
+.ps-intro-overlay {
+  animation: ps-out 0.45s ease 2.25s forwards;
+}
+
+.ps-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.55));
+}
+
+.ps-bar,
+.ps-cam,
+.ps-n,
+.ps-s,
+.ps-p {
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ps-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: ps-bar;
+  animation-duration: 0.38s;
+  animation-delay: 0.05s;
+}
+
+.ps-cam {
+  animation-name: ps-cam;
+  animation-duration: 0.45s;
+  animation-delay: 0.25s;
+}
+
+.ps-n {
+  animation-name: ps-n;
+  animation-duration: 0.4s;
+}
+
+.ps-s {
+  animation-name: ps-up;
+  animation-duration: 0.4s;
+}
+
+.ps-p {
+  animation-name: ps-fade;
+  animation-duration: 0.32s;
+}
+
+.ps-flash {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ps-flash 0.45s ease-out 1.35s both;
+}
+
+.ps-sweep {
+  animation: ps-sweep 0.65s ease-in-out 1.5s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-intro-overlay {
+    animation: ps-out 0.3s ease 0.4s forwards;
+  }
+  .ps-logo * {
+    animation: none !important;
   }
 }
 

@@ -5,10 +5,8 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, ChevronLeft, ChevronRight, Quote, Heart } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function TestimonialsCarousel() {
-  const { t } = useLanguage();
   const testimonials = siteConfig.testimonials;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -32,21 +30,21 @@ export function TestimonialsCarousel() {
   const item = testimonials[currentIndex];
 
   return (
-    <section className="relative py-24 sm:py-32 bg-studio-dark text-studio-ivory overflow-hidden">
+    <section className="relative py-16 sm:py-24 lg:py-32 bg-studio-dark text-studio-ivory overflow-hidden">
       {/* Decorative background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-studio-gold/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[550px] h-[320px] sm:h-[550px] bg-studio-gold/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 text-studio-gold">
             <Heart className="w-4 h-4 fill-studio-gold" />
             <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
-              {t("Love Letters", "दिलों से निकली बातें")}
+              Love Letters
             </span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-studio-ivory">
-            {t("Words from Our Beautiful Families", "हमारे आदरणीय परिवारों के विचार")}
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-studio-ivory">
+            Words from Our Beautiful Families
           </h2>
         </div>
 
@@ -54,10 +52,10 @@ export function TestimonialsCarousel() {
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="relative bg-studio-card/80 border border-studio-gold/30 rounded-3xl p-8 sm:p-12 shadow-2xl backdrop-blur-md"
+          className="relative bg-studio-card/80 border border-studio-gold/30 rounded-3xl p-5 sm:p-10 md:p-12 shadow-2xl backdrop-blur-md"
         >
           {/* Large Quote Watermark icon */}
-          <Quote className="absolute top-6 right-8 w-20 h-20 text-studio-gold/10 pointer-events-none" />
+          <Quote className="absolute top-4 right-5 sm:top-6 sm:right-8 w-12 h-12 sm:w-20 sm:h-20 text-studio-gold/10 pointer-events-none" />
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -66,10 +64,10 @@ export function TestimonialsCarousel() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.5 }}
-              className="flex flex-col md:flex-row items-center gap-8 md:gap-12"
+              className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 md:gap-12"
             >
               {/* Couple Image with Gold Ring */}
-              <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden flex-shrink-0 p-1 bg-gradient-to-tr from-studio-gold via-studio-cream to-studio-gold">
+              <div className="relative w-24 h-24 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden flex-shrink-0 p-1 bg-gradient-to-tr from-studio-gold via-studio-cream to-studio-gold">
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
                     src={item.image}
@@ -92,7 +90,7 @@ export function TestimonialsCarousel() {
 
                 {/* Quote */}
                 <blockquote className="font-serif text-lg sm:text-xl md:text-2xl text-studio-cream font-light leading-relaxed italic">
-                  &ldquo;{t(item.quote, item.quoteHi)}&rdquo;
+                  &ldquo;{item.quote}&rdquo;
                 </blockquote>
 
                 {/* Author Info */}

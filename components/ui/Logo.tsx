@@ -10,63 +10,54 @@ interface LogoProps {
   showLink?: boolean;
 }
 
+const NEW_LOGO_SRC = "/images/Prasad Studio (3).png";
+
+function CroppedLogoArtwork({ className }: { className: string }) {
+  return (
+    <div className={cn("relative aspect-[5/2] overflow-hidden", className)}>
+      <img
+        src={NEW_LOGO_SRC}
+        alt="Prasad Studio"
+        width={2000}
+        height={2000}
+        decoding="async"
+        className="absolute left-1/2 top-1/2 w-[186%] max-w-none h-auto -translate-x-[49.7%] -translate-y-[46.4%] object-contain hover:brightness-110 transition-all duration-300 filter drop-shadow-[0_0_14px_rgba(201,162,75,0.28)]"
+      />
+    </div>
+  );
+}
+
 export function Logo({ variant = "horizontal", className = "", showLink = true }: LogoProps) {
   const content = (
     <div
       className={cn(
-        "group flex items-center transition-opacity duration-300 flex-shrink-0 whitespace-nowrap select-none",
+        "group flex items-center transition-opacity duration-300 select-none",
+        variant === "full" ? "w-full max-w-full" : "flex-shrink-0 whitespace-nowrap",
         className
       )}
     >
       {variant === "mark" && (
-        <img
-          src="/images/logo-wings.png"
-          alt="Bhaskendra Photography"
-          className="h-9 w-auto object-contain hover:scale-105 transition-transform"
-        />
+        <CroppedLogoArtwork className="w-24 sm:w-28" />
       )}
 
       {variant === "horizontal" && (
-        <div className="flex flex-col items-start justify-center flex-shrink-0">
-          <span className="text-[9px] uppercase tracking-[0.25em] text-studio-cream font-medium leading-none mb-1 pl-1 opacity-90">
-            Jai Guru
-          </span>
-          <img
-            src="/images/logo-transparent.png"
-            alt="Bhaskendra Photography"
-            className="h-10 sm:h-12 2xl:h-14 w-auto object-contain hover:brightness-110 transition-all duration-300 filter drop-shadow-[0_0_10px_rgba(201,162,75,0.25)]"
-          />
-        </div>
+        <CroppedLogoArtwork className="w-32 sm:w-40 2xl:w-44" />
       )}
 
       {variant === "full" && (
-        <div className="flex flex-col items-center text-center">
-          <span className="text-[10px] uppercase tracking-[0.35em] text-studio-cream font-medium mb-1.5 opacity-90">
-            Jai Guru
-          </span>
-          <img
-            src="/images/logo-transparent.png"
-            alt="Bhaskendra Photography"
-            className="h-20 sm:h-24 2xl:h-28 w-auto object-contain hover:brightness-110 transition-all duration-300 filter drop-shadow-[0_0_20px_rgba(201,162,75,0.35)]"
-          />
-          <span className="text-[11px] tracking-[0.2em] text-studio-ivoryMuted/80 font-sans mt-3 uppercase">
-            Prasad Photo & Video Studio • Badi Khanjarpur
+        <div className="flex flex-col items-center text-center w-full max-w-full">
+          <CroppedLogoArtwork className="w-48 sm:w-56 max-w-full" />
+          <span className="text-[10px] sm:text-[11px] tracking-[0.16em] text-studio-ivoryMuted/80 font-sans mt-3 uppercase whitespace-normal leading-relaxed">
+            Prasad Photo &amp; Video Studio • Badi Khanjarpur
           </span>
         </div>
       )}
 
       {variant === "preloader" && (
         <div className="flex flex-col items-center text-center">
-          <span className="text-xs uppercase tracking-[0.45em] text-studio-cream font-medium mb-2.5 opacity-90">
-            Jai Guru
-          </span>
-          <img
-            src="/images/logo-transparent.png"
-            alt="Bhaskendra Photography"
-            className="h-32 sm:h-40 w-auto object-contain filter drop-shadow-[0_0_35px_rgba(201,162,75,0.6)]"
-          />
+          <CroppedLogoArtwork className="w-64 sm:w-80" />
           <p className="text-xs tracking-[0.3em] text-studio-cream/90 uppercase mt-3 font-sans">
-            Prasad Photo & Video Studio
+            Prasad Photo &amp; Video Studio
           </p>
         </div>
       )}
@@ -77,8 +68,11 @@ export function Logo({ variant = "horizontal", className = "", showLink = true }
     return (
       <Link
         href="/"
-        aria-label="Bhaskendra Photography - Home"
-        className="inline-flex items-center flex-shrink-0"
+        aria-label="Prasad Photo & Video Studio - Home"
+        className={cn(
+          "inline-flex items-center",
+          variant === "full" ? "w-full max-w-full" : "flex-shrink-0"
+        )}
       >
         {content}
       </Link>

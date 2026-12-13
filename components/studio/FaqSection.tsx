@@ -4,10 +4,8 @@ import React, { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function FaqSection() {
-  const { t } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(0); // first open by default
 
   const toggleFaq = (index: number) => {
@@ -21,11 +19,11 @@ export function FaqSection() {
         <div className="inline-flex items-center gap-2 text-studio-gold">
           <HelpCircle className="w-4 h-4" />
           <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
-            {t("Got Questions?", "अक्सर पूछे जाने वाले सवाल")}
+            Got Questions?
           </span>
         </div>
-        <h3 className="font-serif text-3xl sm:text-4xl text-studio-cream font-light">
-          {t("Frequently Asked Questions", "महत्वपूर्ण प्रश्न व उनके उत्तर")}
+        <h3 className="font-heading text-3xl sm:text-4xl text-studio-cream font-bold tracking-tight">
+          Frequently Asked Questions
         </h3>
       </div>
 
@@ -50,7 +48,7 @@ export function FaqSection() {
                     {faq.category}
                   </span>
                   <span className="font-serif text-base sm:text-lg">
-                    {t(faq.questionEn, faq.questionHi)}
+                    {faq.questionEn}
                   </span>
                 </div>
                 <ChevronDown
@@ -70,7 +68,7 @@ export function FaqSection() {
                     className="overflow-hidden"
                   >
                     <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-studio-ivoryMuted font-light leading-relaxed border-t border-studio-border/50">
-                      {t(faq.answerEn, faq.answerHi)}
+                      {faq.answerEn}
                     </div>
                   </motion.div>
                 )}

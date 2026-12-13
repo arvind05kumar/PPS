@@ -3,10 +3,8 @@
 import React, { useState, useEffect } from "react";
 import { Clock, CheckCircle2, Moon } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function ShopTimingsBadge() {
-  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [currentTimeStr, setCurrentTimeStr] = useState("");
 
@@ -51,7 +49,7 @@ export function ShopTimingsBadge() {
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
           <span className="text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-emerald-400">
-            {t("Studio Open Now", "स्टूडियो अभी खुला है")}
+            Studio Open Now
           </span>
         </div>
       ) : (
@@ -60,7 +58,7 @@ export function ShopTimingsBadge() {
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
           </span>
           <span className="text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-rose-400">
-            {t("Studio Closed for Today", "स्टूडियो अभी बंद है")}
+            Studio Closed for Today
           </span>
         </div>
       )}

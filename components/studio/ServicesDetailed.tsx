@@ -8,12 +8,10 @@ import {
   Frame,
   Printer,
   Monitor,
-  Check,
   Sparkles,
-  ArrowRight,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
+import { FRONT_SERVICE_IDS, ServiceCard } from "@/components/home/ServiceCard";
 
 const iconMap: Record<string, React.ElementType> = {
   Camera,
@@ -25,26 +23,56 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export function ServicesDetailed() {
-  const { t } = useLanguage();
+  const additionalServices = siteConfig.services.filter(
+    (service) => !FRONT_SERVICE_IDS.includes(service.id as (typeof FRONT_SERVICE_IDS)[number])
+  );
 
   return (
     <section id="services-detailed" className="my-16 space-y-16">
+      {/* Specialty Services Moved from Home Front Grid */}
+      {additionalServices.length > 0 && (
+        <div id="more-services" className="space-y-8 scroll-mt-24">
+          <div className="text-center max-w-3xl mx-auto space-y-2">
+            <div className="inline-flex items-center gap-2 text-studio-gold">
+              <Sparkles className="w-4 h-4" />
+              <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
+                Specialty Photography &amp; Cinema
+              </span>
+            </div>
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-studio-cream">
+              More Signature Services
+            </h2>
+            <p className="text-xs sm:text-sm text-studio-ivoryMuted font-light max-w-xl mx-auto">
+              Dedicated 4K cinematic wedding films, gentle matrimonial portraiture, and end-to-end traditional ritual coverage.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {additionalServices.map((service, index) => (
+              <ServiceCard
+                key={service.id}
+                service={service}
+                index={index}
+                showDetailsLink={false}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto space-y-2">
         <div className="inline-flex items-center gap-2 text-studio-gold">
           <Sparkles className="w-4 h-4" />
           <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
-            {t("Comprehensive Capabilities", "विस्तृत सेवा विवरण")}
+            Comprehensive Capabilities
           </span>
         </div>
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-studio-cream">
-          {t("Every Service Under One Roof", "एक ही छत के नीचे सभी फ़ोटो व डिजिटल सुविधाएं")}
+        <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-studio-cream">
+          Every Service Under One Roof
         </h2>
         <p className="text-xs sm:text-sm text-studio-ivoryMuted font-light max-w-xl mx-auto">
-          {t(
-            "Explore our full catalog categorized across photography, cinematography, events, framing, printing, and digital utility.",
-            "फ़ोटोग्राफ़ी से लेकर फ़्रेमिंग, लैब प्रिंट्स और सरकारी ऑनलाइन फॉर्म तक हमारी सभी प्रमुख सेवाएं।"
-          )}
+          Explore our full catalog categorized across photography, cinematography, events, framing, printing, and digital utility.
         </p>
       </div>
 
@@ -69,13 +97,13 @@ export function ServicesDetailed() {
                       Category 0{catIdx + 1}
                     </span>
                     <h3 className="font-serif text-2xl sm:text-3xl text-studio-cream">
-                      {t(category.titleEn, category.titleHi)}
+                      {category.titleEn}
                     </h3>
                   </div>
                 </div>
 
                 <p className="text-xs sm:text-sm text-studio-ivoryMuted font-light max-w-md">
-                  {t(category.summaryEn, category.summaryHi)}
+                  {category.summaryEn}
                 </p>
               </div>
 
@@ -89,7 +117,7 @@ export function ServicesDetailed() {
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
                         <h4 className="font-serif text-base text-studio-ivory group-hover:text-studio-gold transition-colors font-medium">
-                          {t(item.nameEn, item.nameHi)}
+                          {item.nameEn}
                         </h4>
                         {item.popular && (
                           <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-studio-gold text-studio-dark font-sans font-bold">

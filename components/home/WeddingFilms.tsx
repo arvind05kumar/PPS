@@ -4,45 +4,39 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Play, X, Film, Clock } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function WeddingFilms() {
-  const { t } = useLanguage();
   const [activeFilm, setActiveFilm] = useState<(typeof siteConfig.weddingFilms)[0] | null>(null);
 
   return (
-    <section id="films" className="relative py-24 sm:py-32 bg-studio-dark text-studio-ivory">
+    <section id="films" className="relative py-16 sm:py-24 lg:py-32 bg-studio-dark text-studio-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 text-studio-gold">
             <Film className="w-4 h-4" />
             <span className="text-xs uppercase font-sans tracking-[0.3em] font-semibold">
-              {t("Cinematography", "सिनेमैटिक फ़िल्में")}
+              Cinematography
             </span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-light text-studio-ivory">
-            {t("Moving Poetry in 4K Cinema", "भावुक व भव्य सिनेमाई अनुभव")}
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-studio-ivory">
+            Moving Poetry in 4K Cinema
           </h2>
           <p className="text-sm sm:text-base text-studio-ivoryMuted font-light leading-relaxed">
-            {t(
-              "Immerse yourself in our signature wedding trailers and cinematic teasers. Soundtracked by licensed emotional music and master-graded in royal tones.",
-              "रॉयल कलर टोन और दिल छू लेने वाले संगीत के साथ तैयार की गई हमारी यादगार वेडिंग फ़िल्में।"
-            )}
+            Immerse yourself in our signature wedding trailers and cinematic teasers. Soundtracked by licensed emotional music and master-graded in royal tones.
           </p>
         </div>
 
         {/* Video Thumbnails Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {siteConfig.weddingFilms.map((film) => (
             <div
               key={film.id}
               onClick={() => setActiveFilm(film)}
-              data-cursor="play"
               className="group relative cursor-pointer rounded-2xl overflow-hidden bg-studio-card border border-studio-border hover:border-studio-gold/60 transition-all duration-300 shadow-xl"
             >
               {/* Thumbnail with overlay */}
-              <div className="relative aspect-video w-full overflow-hidden bg-studio-dark">
+              <div className="relative h-44 sm:h-auto sm:aspect-video w-full overflow-hidden bg-studio-dark">
                 <Image
                   src={film.thumbnail}
                   alt={film.title}

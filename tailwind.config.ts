@@ -28,11 +28,11 @@ const config: Config = {
         },
       },
       fontFamily: {
+        heading: ["var(--font-heading)", "sans-serif"],
         serif: ["var(--font-cormorant)", "Playfair Display", "Georgia", "serif"],
         display: ["var(--font-playfair)", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         script: ["var(--font-great-vibes)", "cursive"],
-        hindi: ["var(--font-devanagari)", "serif"],
       },
       animation: {
         "spin-slow": "spin 20s linear infinite",
