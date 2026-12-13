@@ -9,7 +9,7 @@ export function WeddingFilms() {
   const [activeFilm, setActiveFilm] = useState<(typeof siteConfig.weddingFilms)[0] | null>(null);
 
   return (
-    <section id="films" className="relative py-16 sm:py-24 lg:py-32 bg-studio-dark text-studio-ivory">
+    <section id="films" className="relative py-16 sm:py-24 lg:py-32 bg-[#101010] text-studio-ivory border-t border-studio-border/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
