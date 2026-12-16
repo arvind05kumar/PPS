@@ -94,6 +94,7 @@ export function GalleryMasonrySection() {
       className="relative py-8 sm:py-12 lg:py-16 bg-gradient-to-b from-studio-dark via-[#0c0c0c] to-studio-dark text-studio-ivory"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Curated Photography Collections in Bhagalpur &amp; Bihar</h2>
         {/* Compact Category Navigation Bar */}
         <div className="flex justify-center mb-10 sm:mb-14">
           <div
@@ -170,14 +171,23 @@ export function GalleryMasonrySection() {
                         ease: "easeOut",
                       }}
                       onClick={() => setActiveLightboxId(item.id)}
-                      className="group relative rounded-xl sm:rounded-2xl overflow-hidden bg-studio-card border border-studio-border/80 hover:border-studio-gold/60 cursor-pointer shadow-xl transition-all duration-500"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`View ${item.title}${item.location ? ` — ${item.location}` : ""}`}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setActiveLightboxId(item.id);
+                        }
+                      }}
+                      className="group relative rounded-xl sm:rounded-2xl overflow-hidden bg-studio-card border border-studio-border/80 hover:border-studio-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-studio-gold cursor-pointer shadow-xl transition-all duration-500"
                     >
                       <ImageProtectionWrapper
                         className={cn("relative w-full overflow-hidden", aspectClass)}
                       >
                         <Image
                           src={item.thumbnailUrl || item.imageUrl}
-                          alt={item.title}
+                          alt={`${item.title}${item.location ? ` — ${item.location}` : ""} — Bhagalpur Photography by Prasad Studio`}
                           fill
                           sizes="(max-width: 1024px) 48vw, 32vw"
                           className="object-cover filter contrast-[1.04] brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-transform duration-700 ease-out"
@@ -237,11 +247,11 @@ export function GalleryMasonrySection() {
               <span>Book Your Date</span>
             </a>
             <Link
-              href="/studio"
+              href="/studio#all-services"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-studio-gold/40 text-studio-cream hover:bg-studio-gold/10 font-sans text-xs font-semibold uppercase tracking-wider transition-all"
             >
-              <span>Explore Studio & Services</span>
-              <ArrowRight className="w-4 h-4 text-studio-gold" />
+              <span>Explore All Services</span>
+              <ArrowRight className="w-4 h-4 text-studio-gold" aria-hidden="true" />
             </Link>
           </div>
         </div>

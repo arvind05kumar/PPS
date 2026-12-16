@@ -77,7 +77,7 @@ export function AboutSnippet() {
               {/* Main Studio Photo (4:3 natural aspect match for 1448x1086) */}
               <ImageProtectionWrapper className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/80 aspect-[4/3] bg-studio-dark">
                 <Image
-                  src="/images/Studio.png"
+                  src="/images/Studio.jpg"
                   alt="Prasad Photo & Video Studio, Badi Khanjarpur, Bhagalpur"
                   fill
                   sizes="(max-width: 640px) 320px, (max-width: 1024px) 448px, 45vw"

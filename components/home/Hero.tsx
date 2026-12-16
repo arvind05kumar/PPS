@@ -3,24 +3,22 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Sparkles, MessageCircle, Heart } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export function Hero() {
-  const searchParams = useSearchParams();
   const [personalizedGreeting, setPersonalizedGreeting] = useState<string | null>(null);
   const [headlineIndex, setHeadlineIndex] = useState(0);
 
   useEffect(() => {
-    const forParam = searchParams.get("for");
+    const forParam = new URLSearchParams(window.location.search).get("for");
     if (forParam) {
       // Decode name e.g. "Rahul-Priya" or "Rahul & Priya" -> "Rahul & Priya"
       const decoded = decodeURIComponent(forParam).replace(/-/g, " & ");
       setPersonalizedGreeting(`Hello ${decoded} 💍`);
     }
-  }, [searchParams]);
+  }, []);
 
   // Automatically slide hero headline every few seconds
   useEffect(() => {
@@ -42,7 +40,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
           src={siteConfig.hero.videoPoster}
-          alt="Prasad Photo & Video Studio - Royal Indian Wedding Stage"
+          alt="Prasad Photo & Video Studio — Wedding Photographer in Bhagalpur & Bihar"
           fill
           priority
           fetchPriority="high"
@@ -107,9 +105,10 @@ export function Hero() {
             {/* CTA 1: View Our Work */}
             <Link
               href="#portfolio"
+              aria-label="View our photography portfolio"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border border-studio-gold/70 bg-studio-card/70 backdrop-blur-md text-studio-ivory hover:text-studio-gold hover:border-studio-gold text-xs sm:text-sm font-semibold tracking-widest uppercase transition-all duration-300 hover:shadow-[0_0_25px_rgba(201,162,75,0.25)] hover:-translate-y-0.5"
             >
-              <Sparkles className="w-4 h-4 text-studio-gold" />
+              <Sparkles className="w-4 h-4 text-studio-gold" aria-hidden="true" />
               <span>View Our Work</span>
             </Link>
 
@@ -118,9 +117,10 @@ export function Hero() {
               href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=Namaste%20Bhaskendra%20Photography%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20enquire%20about%20booking%20my%20wedding%20date.`}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Book your wedding date on WhatsApp"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-studio-goldLight via-studio-gold to-studio-cream text-studio-dark text-xs sm:text-sm font-bold tracking-widest uppercase shadow-xl hover:shadow-[0_0_30px_rgba(201,162,75,0.5)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
             >
-              <MessageCircle className="w-4 h-4 fill-studio-dark" />
+              <MessageCircle className="w-4 h-4 fill-studio-dark" aria-hidden="true" />
               <span>Book Your Date</span>
             </a>
           </div>

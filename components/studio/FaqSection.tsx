@@ -22,9 +22,9 @@ export function FaqSection() {
             Got Questions?
           </span>
         </div>
-        <h3 className="font-heading text-3xl sm:text-4xl text-studio-cream font-bold tracking-tight">
+        <h2 className="font-heading text-3xl sm:text-4xl text-studio-cream font-bold tracking-tight">
           Frequently Asked Questions
-        </h3>
+        </h2>
       </div>
 
       {/* Accordion List */}

@@ -7,6 +7,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ImageProtectionWrapper } from "@/components/ui/Watermark";
+import { trackEvent } from "@/lib/analytics";
 
 /** Ordered IDs shown on the front page ServicesShowcase; remaining services appear in /studio#all-services. */
 export const FRONT_SERVICE_IDS = [
@@ -71,7 +72,7 @@ export function ServiceCard({
         <ImageProtectionWrapper className="w-full h-full">
           <Image
             src={service.image}
-            alt={service.titleEn}
+            alt={`${service.titleEn} in Bhagalpur, Bihar — Prasad Studio`}
             fill
             sizes="(max-width: 640px) 92vw, (max-width: 1200px) 48vw, 33vw"
             className="object-cover filter brightness-95 group-hover:scale-110 transition-transform duration-700 ease-out"
@@ -122,10 +123,17 @@ export function ServiceCard({
               href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=Namaste%2C%20I%20am%20interested%20in%20${encodeURIComponent(service.titleEn)}%20services.`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("whatsapp_click", {
+                  source: "service_card",
+                  service: service.titleEn,
+                })
+              }
+              aria-label={`Inquire about ${service.titleEn} on WhatsApp`}
               className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-studio-gold hover:text-studio-cream transition-colors"
             >
               <span>Inquire Service</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </a>
           )}
 
@@ -152,7 +160,16 @@ export function ServiceCard({
       className="h-full"
     >
       {cardHref ? (
-        <Link href={cardHref} className="block h-full">
+        <Link
+          href={cardHref}
+          onClick={() =>
+            trackEvent("service_card_click", {
+              service: service.titleEn,
+              destination: cardHref,
+            })
+          }
+          className="block h-full"
+        >
           {cardInner}
         </Link>
       ) : (

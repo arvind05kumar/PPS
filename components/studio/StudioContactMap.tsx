@@ -30,9 +30,9 @@ export function StudioContactMap({
               Studio Location
             </span>
           </div>
-          <h3 className="font-heading text-3xl sm:text-4xl text-studio-cream font-bold tracking-tight">
+          <h2 className="font-heading text-3xl sm:text-4xl text-studio-cream font-bold tracking-tight">
             Get in Touch
-          </h3>
+          </h2>
         </div>
       )}
 
@@ -107,9 +107,15 @@ export function StudioContactMap({
               </span>
             </div>
 
-            <h3 className="font-serif text-2xl sm:text-3xl text-studio-cream">
-              {siteConfig.studioName}
-            </h3>
+            {showGetInTouchHeading ? (
+              <h3 className="font-serif text-2xl sm:text-3xl text-studio-cream">
+                {siteConfig.studioName}
+              </h3>
+            ) : (
+              <h2 className="font-serif text-2xl sm:text-3xl text-studio-cream">
+                {siteConfig.studioName}
+              </h2>
+            )}
 
             <div className="space-y-3 text-xs sm:text-sm text-studio-ivoryMuted pt-2">
               <p className="flex items-start gap-2.5">
@@ -163,9 +169,10 @@ export function StudioContactMap({
               href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=Namaste%2C%20I%20am%20outside%20the%20shop%20%2F%20need%20directions.`}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Message Prasad Studio on WhatsApp for directions"
               className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold text-center flex items-center justify-center gap-2 transition-colors shadow-md"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>WhatsApp Us</span>
             </a>
 
@@ -173,9 +180,10 @@ export function StudioContactMap({
               href={siteConfig.address.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Get directions to Prasad Photo & Video Studio on Google Maps"
               className="flex-1 py-3 px-4 rounded-xl bg-studio-gold hover:bg-studio-cream text-studio-dark text-xs font-bold text-center flex items-center justify-center gap-2 transition-colors shadow-md"
             >
-              <Navigation className="w-4 h-4 fill-studio-dark" />
+              <Navigation className="w-4 h-4 fill-studio-dark" aria-hidden="true" />
               <span>Get Directions</span>
             </a>
           </div>

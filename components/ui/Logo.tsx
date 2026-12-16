@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -15,12 +16,13 @@ const NEW_LOGO_SRC = "/images/Prasad Studio (3).png";
 function CroppedLogoArtwork({ className }: { className: string }) {
   return (
     <div className={cn("relative aspect-[5/2] overflow-hidden", className)}>
-      <img
+      <Image
         src={NEW_LOGO_SRC}
         alt="Prasad Studio"
         width={2000}
         height={2000}
-        decoding="async"
+        sizes="(max-width: 640px) 240px, 340px"
+        priority
         className="absolute left-1/2 top-1/2 w-[186%] max-w-none h-auto -translate-x-[49.7%] -translate-y-[46.4%] object-contain hover:brightness-110 transition-all duration-300 filter drop-shadow-[0_0_14px_rgba(201,162,75,0.28)]"
       />
     </div>

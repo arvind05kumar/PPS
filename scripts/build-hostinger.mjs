@@ -14,6 +14,18 @@ function removeIfExists(target) {
   }
 }
 
+function cleanDsStoreRecursive(dirPath) {
+  if (!fs.existsSync(dirPath)) return;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const full = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      cleanDsStoreRecursive(full);
+    } else if (entry.name === ".DS_Store") {
+      fs.rmSync(full, { force: true });
+    }
+  }
+}
+
 async function run() {
   console.log("Preparing static Hostinger build...");
 
@@ -35,6 +47,7 @@ async function run() {
       env: {
         ...process.env,
         HOSTINGER_EXPORT: "1",
+        NEXT_PUBLIC_STATIC_EXPORT: "1",
         NEXT_DIST_DIR: "out",
       },
     });
@@ -44,10 +57,25 @@ async function run() {
     }
   }
 
-  // Write Hostinger / Apache .htaccess for clean 404s and caching
+  // Write Hostinger / Apache .htaccess for clean HTTPS/redirects, security headers, and caching
   const htaccess = [
     "DirectoryIndex index.html",
     "ErrorDocument 404 /404.html",
+    "",
+    "<IfModule mod_rewrite.c>",
+    "  RewriteEngine On",
+    "  RewriteCond %{HTTPS} off",
+    "  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]",
+    "  RewriteCond %{HTTP_HOST} ^www\\.prasadstudios\\.in$ [NC]",
+    "  RewriteRule ^ https://prasadstudios.in%{REQUEST_URI} [L,R=301]",
+    "</IfModule>",
+    "",
+    "<IfModule mod_headers.c>",
+    '  Header always set X-Content-Type-Options "nosniff"',
+    '  Header always set X-Frame-Options "SAMEORIGIN"',
+    '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
+    '  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"',
+    "</IfModule>",
     "",
     "<IfModule mod_expires.c>",
     "  ExpiresActive On",
@@ -63,9 +91,16 @@ async function run() {
 
   fs.writeFileSync(path.join(outDir, ".htaccess"), htaccess, "utf8");
 
-  // Clean .DS_Store inside out/ and zip contents cleanly for public_html extraction
-  execSync(`find "${outDir}" -name ".DS_Store" -delete`);
-  execSync(`cd "${outDir}" && zip -rq "${zipPath}" .`, { stdio: "inherit" });
+  cleanDsStoreRecursive(outDir);
+
+  if (process.platform === "win32") {
+    execSync(
+      `powershell -NoProfile -Command "Compress-Archive -Path '${path.join(outDir, "*")}' -DestinationPath '${zipPath}' -Force"`,
+      { stdio: "inherit" }
+    );
+  } else {
+    execSync(`cd "${outDir}" && zip -rq "${zipPath}" .`, { stdio: "inherit" });
+  }
 
   console.log("\nHostinger build ready!");
   console.log(`Static folder : ${outDir}`);

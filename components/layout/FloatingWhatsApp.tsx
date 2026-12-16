@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Phone, X, ChevronUp } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 
 function WhatsAppIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
@@ -53,6 +54,8 @@ export function FloatingWhatsApp() {
               href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=${defaultMessage}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("whatsapp_click", { source: "floating_widget" })}
+              aria-label={`Chat on WhatsApp ${siteConfig.contact.primaryPhoneFormatted}`}
               className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-500/30 text-emerald-300 text-xs transition-colors"
             >
               <div className="flex items-center gap-2.5">
@@ -74,6 +77,8 @@ export function FloatingWhatsApp() {
             {/* Alternate Phone Call */}
             <a
               href={`tel:${siteConfig.contact.secondaryPhone}`}
+              onClick={() => trackEvent("phone_click", { source: "floating_widget" })}
+              aria-label={`Call alternate number ${siteConfig.contact.secondaryPhoneFormatted}`}
               className="flex items-center justify-between p-2.5 rounded-xl bg-studio-surface hover:bg-studio-dark border border-studio-gold/25 text-studio-cream text-xs transition-colors"
             >
               <div className="flex items-center gap-2.5">

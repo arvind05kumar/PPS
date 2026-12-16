@@ -1,3 +1,5 @@
+export const SITE_URL = "https://prasadstudios.in";
+
 export interface GalleryItem {
   id: string;
   title: string;
@@ -241,7 +243,7 @@ export const siteConfig: SiteConfig = {
       },
     ],
     subtitles: {
-      en: "From the sacred vows to joyous tears, we weave your timeless wedding story with cinematic elegance and deep warmth.",
+      en: "Bhagalpur & Bihar's trusted wedding photographer — weaving sacred vows, candid wedding moments, pre-wedding stories, and 4K wedding cinematography with deep warmth.",
     },
     // High quality royalty-free video sample (Pixabay / Pexels reliable direct mp4)
     videoUrl:
@@ -911,40 +913,40 @@ export const siteConfig: SiteConfig = {
   ],
   faqs: [
     {
-      questionEn: "How early should we book our wedding dates with Bhaskendra Photography?",
+      questionEn: "How early should we book a wedding photographer in Bhagalpur with Prasad Studio?",
       answerEn:
-        "During prime wedding seasons (November to February and April to July), auspicious dates fill up very quickly. We recommend booking at least 2 to 4 months in advance to lock your date and guarantee our lead team.",
+        "During peak Bihar wedding seasons (November to February and April to July), auspicious Muhurat dates fill up quickly. We recommend booking 2 to 4 months in advance to reserve Bhaskendra Prasad and our lead photography & 4K cinematography crew in Bhagalpur.",
       category: "Booking",
     },
     {
-      questionEn: "What is Matrimonial Photography and what should I wear?",
+      questionEn: "Do you offer candid wedding photography and 4K wedding cinematography in Bhagalpur?",
       answerEn:
-        "Matrimonial photography is a specialized portrait session designed for marriage biodatas and matrimonial profiles. We suggest bringing one traditional attire (e.g. Kurta or Saree) and one semi-formal attire with clean, solid, pastel or jewel tones. We handle lighting and natural posture coaching.",
-      category: "Services",
+        "Yes! We provide both candid wedding photography and 4K UHD wedding cinematography in Bhagalpur — complete with gimbal-stabilized teasers (60-sec reels), 5–7 minute cinematic highlights, drone aerials, and full traditional ritual coverage.",
+      category: "Cinematography",
     },
     {
-      questionEn: "Do you travel outside Badi Khanjarpur / Bhagalpur for destination weddings?",
+      questionEn: "Can we book engagement photography and pre-wedding shoots in Bhagalpur or outside Bihar?",
       answerEn:
-        "Yes! Our team regularly travels across Bihar, Jharkhand, West Bengal, and across India for destination weddings and pre-wedding shoots. Travel and local accommodation are simply added to the package at actuals.",
-      category: "Travel",
+        "Yes, we cover engagement & ring ceremonies across Bhagalpur as well as scenic pre-wedding shoots at Mandar Hill, Vikramshila, Sabour, Ganga ghats, and destination locations across Bihar and India, including styling guidance and save-the-date teasers.",
+      category: "Pre-Wedding",
     },
     {
-      questionEn: "How long does it take to deliver wedding photos and cinematic films?",
+      questionEn: "Do you travel outside Badi Khanjarpur and Bhagalpur for weddings in Bihar?",
       answerEn:
-        "We deliver 20-30 sneak peek photos within 48-72 hours so you can share on social media. The complete high-resolution curated gallery and teaser video are delivered in 14 to 21 days, and printed luxury albums in 3 to 4 weeks after your photo selection.",
+        "Yes! While our studio is based in Badi Khanjarpur, Bhagalpur, our team regularly covers destination weddings across Bihar and nearby states including Banka, Munger, Kahalgaon, Naugachhia, Purnia, Patna, and Jharkhand.",
+      category: "Bihar Travel",
+    },
+    {
+      questionEn: "How long does it take to deliver wedding photos and 4K wedding films?",
+      answerEn:
+        "We deliver 20–30 edited sneak peek wedding photos within 48–72 hours. The complete high-resolution candid & traditional gallery plus your cinematic wedding teaser are delivered in 14 to 21 days, and luxury velvet albums in 3 to 4 weeks.",
       category: "Delivery",
     },
     {
-      questionEn: "Can I get passport photos and Xerox done immediately without prior appointment?",
+      questionEn: "What is Matrimonial Photography and how do studio portrait sessions work?",
       answerEn:
-        "No appointment is required! Just walk into our studio at Badi Khanjarpur anytime between 9:00 AM and 9:30 PM. Passport photos are handed over in 5 minutes, and online cafe services like Xerox, scanning, and form submissions are handled instantly.",
-      category: "Studio",
-    },
-    {
-      questionEn: "Can I bring my own photos on a phone or pen drive for framing?",
-      answerEn:
-        "Yes! You can share your photos via WhatsApp or bring a pen drive. We offer professional resolution upscaling, color correction, and provide hundreds of frame moulds (wood, Italian, acrylic, canvas) to choose from in our shop.",
-      category: "Framing",
+        "Matrimonial photography is a dedicated portrait session at our Badi Khanjarpur studio designed for marriage biodatas and profiles. Bring one traditional outfit and one formal outfit; we guide natural lighting and posture for same-day high-resolution delivery.",
+      category: "Matrimonial",
     },
   ],
   bookedDates: [
@@ -1374,7 +1376,7 @@ export const siteConfig: SiteConfig = {
     name: "Bhaskendra Prasad",
     role: "Founder & Master Visual Director",
     experience: "16+ Years of Artistic Storytelling",
-    portraitUrl: "/images/Owner.png",
+    portraitUrl: "/images/Owner.jpg",
     quote: "Every click is a sacred trust placed in our hands by a family.",
     bio: "Since founding Prasad Photo & Video Studio in Badi Khanjarpur, Bhaskendra Prasad has dedicated over 16 years to preserving genuine human emotion. Blending patience during timeless wedding rituals with modern 4K cinema craft, he personally leads every milestone shoot and oversees final print curation.",
     specialties: ["Wedding Direction", "4K Cinematography", "Color Grading", "Heirloom Framing"],

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Phone, Mail, Instagram, MapPin, Clock, ArrowUpRight, Heart } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { siteConfig } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 
 export function Footer() {
   return (
@@ -31,9 +32,9 @@ export function Footer() {
 
           {/* Column 2: Quick Links (Aligned with Navbar) */}
           <div className="space-y-4">
-            <h3 className="font-serif text-lg tracking-wider text-studio-cream border-b border-studio-gold/20 pb-2">
+            <h2 className="font-serif text-lg tracking-wider text-studio-cream border-b border-studio-gold/20 pb-2">
               Quick Links
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-xs text-studio-ivoryMuted">
               <li>
                 <Link href="/" className="hover:text-studio-gold transition-colors flex items-center justify-between group">
@@ -70,9 +71,9 @@ export function Footer() {
 
           {/* Column 3: Contact & Studio Timings */}
           <div className="space-y-4">
-            <h3 className="font-serif text-lg tracking-wider text-studio-cream border-b border-studio-gold/20 pb-2">
+            <h2 className="font-serif text-lg tracking-wider text-studio-cream border-b border-studio-gold/20 pb-2">
               Direct Contact
-            </h3>
+            </h2>
             <ul className="space-y-3 text-xs text-studio-ivoryMuted">
               <li>
                 <span className="text-[10px] uppercase tracking-wider text-studio-gold block mb-0.5">
@@ -80,9 +81,11 @@ export function Footer() {
                 </span>
                 <a
                   href={`tel:${siteConfig.contact.primaryPhone}`}
+                  onClick={() => trackEvent("phone_click", { source: "footer_primary" })}
+                  aria-label={`Call primary phone ${siteConfig.contact.primaryPhoneFormatted}`}
                   className="text-studio-ivory hover:text-studio-gold font-medium text-sm flex items-center gap-1.5 transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-studio-gold" />
+                  <Phone className="w-3.5 h-3.5 text-studio-gold" aria-hidden="true" />
                   {siteConfig.contact.primaryPhoneFormatted}
                 </a>
               </li>
@@ -92,9 +95,11 @@ export function Footer() {
                 </span>
                 <a
                   href={`tel:${siteConfig.contact.secondaryPhone}`}
+                  onClick={() => trackEvent("phone_click", { source: "footer_alternate" })}
+                  aria-label={`Call alternate phone ${siteConfig.contact.secondaryPhoneFormatted}`}
                   className="text-studio-ivory hover:text-studio-gold font-medium text-sm flex items-center gap-1.5 transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-studio-gold" />
+                  <Phone className="w-3.5 h-3.5 text-studio-gold" aria-hidden="true" />
                   {siteConfig.contact.secondaryPhoneFormatted}
                 </a>
               </li>
@@ -104,9 +109,11 @@ export function Footer() {
                 </span>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
+                  onClick={() => trackEvent("email_click", { source: "footer" })}
+                  aria-label={`Send email to ${siteConfig.contact.email}`}
                   className="text-studio-ivory hover:text-studio-gold transition-colors flex items-center gap-1.5 break-all"
                 >
-                  <Mail className="w-3.5 h-3.5 text-studio-gold flex-shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-studio-gold flex-shrink-0" aria-hidden="true" />
                   {siteConfig.contact.email}
                 </a>
               </li>
@@ -118,9 +125,10 @@ export function Footer() {
                   href={siteConfig.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Follow Prasad Studio on Instagram (${siteConfig.contact.instagramHandle})`}
                   className="text-studio-ivory hover:text-studio-gold transition-colors flex items-center gap-1.5"
                 >
-                  <Instagram className="w-3.5 h-3.5 text-studio-gold" />
+                  <Instagram className="w-3.5 h-3.5 text-studio-gold" aria-hidden="true" />
                   {siteConfig.contact.instagramHandle}
                 </a>
               </li>
@@ -129,9 +137,9 @@ export function Footer() {
 
           {/* Column 4: Location & Signboard Tagline */}
           <div className="space-y-4">
-            <h3 className="font-serif text-lg tracking-wider text-studio-cream border-b border-studio-gold/20 pb-2">
+            <h2 className="font-serif text-lg tracking-wider text-studio-cream border-b border-studio-gold/20 pb-2">
               Visit The Studio
-            </h3>
+            </h2>
             <div className="text-xs text-studio-ivoryMuted space-y-1">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-studio-gold flex-shrink-0 mt-0.5" />
@@ -164,10 +172,11 @@ export function Footer() {
                 href={siteConfig.address.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open Prasad Photo & Video Studio location in Google Maps"
                 className="absolute inset-0 bg-black/40 hover:bg-black/20 flex items-center justify-center text-[11px] font-sans font-semibold text-studio-cream gap-1 backdrop-blur-[1px] transition-all"
               >
                 <span>Open in Google Maps</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-studio-gold" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-studio-gold" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -177,7 +186,10 @@ export function Footer() {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-studio-ivoryMuted text-center md:text-left">
           <div>
             <p className="font-medium text-studio-cream">
-              Prasad Photo & Video Studio | Bhaskendra Photography, {siteConfig.locationName}
+              Prasad Photo &amp; Video Studio | Wedding Photographer in Bhagalpur &amp; Bihar
+            </p>
+            <p className="text-[11px] text-studio-ivoryMuted/90 mt-0.5">
+              Serving {siteConfig.locationName}, Bhagalpur, Sabour, Kahalgaon, Banka, Munger, Patna &amp; across Bihar.
             </p>
             <p className="text-[11px] text-studio-gold/90 mt-0.5 font-script text-base">
               &ldquo;{siteConfig.tagline}&rdquo;

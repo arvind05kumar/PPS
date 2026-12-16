@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { formatWhatsAppMessage } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 const SERVICE_QUERY_TO_EVENT_TYPE: Record<string, string> = {
   "wedding-photography": "Wedding Photography & Film",
@@ -48,6 +49,8 @@ export function FinalCtaInquiry() {
   const [dateStatus, setDateStatus] = useState<"idle" | "available" | "booked">("idle");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [submittedWaUrl, setSubmittedWaUrl] = useState<string>("");
 
   const partyColors = [
     "#ff2e63",
@@ -132,16 +135,38 @@ export function FinalCtaInquiry() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
+    setFormError(null);
+
+    const trimmedName = formData.name.trim();
+    const digitsOnly = formData.phone.replace(/\D/g, "");
+    if (trimmedName.length < 2) {
+      setFormError("Please enter your full name.");
+      return;
+    }
+    if (digitsOnly.length < 10) {
+      setFormError("Please enter a valid 10-digit mobile or WhatsApp number.");
+      return;
+    }
 
     setSubmitting(true);
 
+    const waText = formatWhatsAppMessage({ ...formData, name: trimmedName });
+    const waUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${waText}`;
+    setSubmittedWaUrl(waUrl);
+
     try {
-      // 1. Post to internal API
-      await fetch("/api/inquire", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+      if (process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1") {
+        await fetch("/api/inquire", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...formData, name: trimmedName }),
+        });
+      }
+
+      trackEvent("generate_lead", {
+        service: formData.eventType,
+        city: formData.city,
+        date_status: dateStatus,
       });
 
       // Trigger grand celebratory confetti
@@ -156,19 +181,19 @@ export function FinalCtaInquiry() {
 
       setSubmitted(true);
 
-      // 2. Format message and launch WhatsApp
-      const waText = formatWhatsAppMessage(formData);
-      const waUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${waText}`;
-
       // Open WhatsApp in new tab after brief feedback
       setTimeout(() => {
         window.open(waUrl, "_blank", "noopener,noreferrer");
         setSubmitting(false);
       }, 700);
     } catch {
-      // Fallback direct WhatsApp redirect
-      const waText = formatWhatsAppMessage(formData);
-      window.open(`https://wa.me/${siteConfig.contact.whatsappNumber}?text=${waText}`, "_blank");
+      trackEvent("generate_lead", {
+        service: formData.eventType,
+        city: formData.city,
+        fallback: true,
+      });
+      setSubmitted(true);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
       setSubmitting(false);
     }
   };
@@ -210,6 +235,7 @@ export function FinalCtaInquiry() {
                     </span>
                     <a
                       href={`tel:${siteConfig.contact.primaryPhone}`}
+                      aria-label={`Call primary studio hotline ${siteConfig.contact.primaryPhoneFormatted}`}
                       className="text-sm font-medium text-studio-cream hover:text-studio-gold transition-colors"
                     >
                       {siteConfig.contact.primaryPhoneFormatted}
@@ -218,6 +244,7 @@ export function FinalCtaInquiry() {
                 </div>
                 <a
                   href={`tel:${siteConfig.contact.primaryPhone}`}
+                  aria-label={`Call primary studio hotline ${siteConfig.contact.primaryPhoneFormatted} now`}
                   className="px-3 py-1.5 rounded-full bg-studio-surface text-[11px] font-sans text-studio-cream hover:bg-studio-gold hover:text-studio-dark transition-colors"
                 >
                   Call Now
@@ -227,7 +254,7 @@ export function FinalCtaInquiry() {
               <div className="p-4 rounded-xl bg-studio-card/80 border border-studio-border text-xs flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-studio-gold/15 flex items-center justify-center text-studio-gold">
-                    <Phone className="w-4 h-4" />
+                    <Phone className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-studio-gold block">
@@ -235,6 +262,7 @@ export function FinalCtaInquiry() {
                     </span>
                     <a
                       href={`tel:${siteConfig.contact.secondaryPhone}`}
+                      aria-label={`Call alternate studio line ${siteConfig.contact.secondaryPhoneFormatted}`}
                       className="text-sm font-medium text-studio-cream hover:text-studio-gold transition-colors"
                     >
                       {siteConfig.contact.secondaryPhoneFormatted}
@@ -243,6 +271,7 @@ export function FinalCtaInquiry() {
                 </div>
                 <a
                   href={`tel:${siteConfig.contact.secondaryPhone}`}
+                  aria-label={`Call alternate studio line ${siteConfig.contact.secondaryPhoneFormatted} now`}
                   className="px-3 py-1.5 rounded-full bg-studio-surface text-[11px] font-sans text-studio-cream hover:bg-studio-gold hover:text-studio-dark transition-colors"
                 >
                   Call Now
@@ -279,42 +308,79 @@ export function FinalCtaInquiry() {
                   <p className="text-xs text-studio-ivoryMuted max-w-sm mx-auto">
                     Your wedding details have been compiled. Master artist Bhaskendra Prasad will review and connect with you directly.
                   </p>
+                  {submittedWaUrl && (
+                    <div className="pt-1">
+                      <a
+                        href={submittedWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-studio-gold to-studio-cream text-studio-dark font-sans text-xs font-bold uppercase tracking-wider hover:brightness-105 transition-all"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Open WhatsApp Chat</span>
+                      </a>
+                    </div>
+                  )}
                   <button
+                    type="button"
                     onClick={() => setSubmitted(false)}
-                    className="text-xs text-studio-gold underline hover:text-studio-cream pt-2"
+                    className="block mx-auto text-xs text-studio-gold underline hover:text-studio-cream pt-2"
                   >
                     Submit another inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} aria-label="Wedding and Event Inquiry Form" className="space-y-4">
+                  {formError && (
+                    <div
+                      role="alert"
+                      className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2"
+                    >
+                      <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" aria-hidden="true" />
+                      <span>{formError}</span>
+                    </div>
+                  )}
                   {/* Name and Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
+                      <label
+                        htmlFor="inquiry-name"
+                        className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5"
+                      >
                         Your Name *
                       </label>
                       <input
+                        id="inquiry-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
                         required
+                        aria-required="true"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Rahul Sharma"
-                        className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm placeholder:text-studio-ivoryMuted/40"
+                        className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm placeholder:text-studio-ivoryMuted/65"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
+                      <label
+                        htmlFor="inquiry-phone"
+                        className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5"
+                      >
                         WhatsApp Number *
                       </label>
                       <input
+                        id="inquiry-phone"
+                        name="phone"
                         type="tel"
+                        autoComplete="tel"
                         required
+                        aria-required="true"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm placeholder:text-studio-ivoryMuted/40"
+                        className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm placeholder:text-studio-ivoryMuted/65"
                       />
                     </div>
                   </div>
@@ -322,10 +388,18 @@ export function FinalCtaInquiry() {
                   {/* Event Type & City */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
-                        Service Required
+                      <label
+                        htmlFor="inquiry-service"
+                        className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5"
+                      >
+                        Service Required *
                       </label>
                       <select
+                        id="inquiry-service"
+                        name="eventType"
+                        aria-label="Service Required"
+                        required
+                        aria-required="true"
                         value={formData.eventType}
                         onChange={(e) => setFormData({ ...formData, eventType: e.target.value })}
                         className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm"
@@ -341,42 +415,58 @@ export function FinalCtaInquiry() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
-                        Event City / Venue
+                      <label
+                        htmlFor="inquiry-city"
+                        className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5"
+                      >
+                        Event City / Venue *
                       </label>
                       <input
+                        id="inquiry-city"
+                        name="city"
                         type="text"
+                        autoComplete="address-level2"
+                        required
+                        aria-required="true"
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                         placeholder="e.g. Bhagalpur, Patna, etc."
-                        className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm placeholder:text-studio-ivoryMuted/40"
+                        className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm placeholder:text-studio-ivoryMuted/65"
                       />
                     </div>
                   </div>
 
                   {/* "Save the Date" Date Picker with Live Availability Checker */}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5 flex items-center justify-between">
-                      <span className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-studio-gold" />
-                        <span>Select Wedding / Event Date</span>
-                      </span>
+                    <div className="flex items-center justify-between mb-1.5 gap-2">
+                      <label
+                        htmlFor="inquiry-date"
+                        className="text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream flex items-center gap-1.5"
+                      >
+                        <Calendar className="w-3.5 h-3.5 text-studio-gold" aria-hidden="true" />
+                        <span>Select Wedding / Event Date *</span>
+                      </label>
                       {dateStatus === "available" && (
                         <span className="text-[10px] text-emerald-400 flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3" />
+                          <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                           <span>Date Available! 🎉</span>
                         </span>
                       )}
                       {dateStatus === "booked" && (
                         <span className="text-[10px] text-amber-400 flex items-center gap-1">
-                          <AlertCircle className="w-3 h-3" />
+                          <AlertCircle className="w-3 h-3" aria-hidden="true" />
                           <span>High Demand / Limited Slots</span>
                         </span>
                       )}
-                    </label>
+                    </div>
 
                     <input
+                      id="inquiry-date"
+                      name="eventDate"
                       type="date"
+                      autoComplete="off"
+                      required
+                      aria-required="true"
                       value={formData.eventDate}
                       onChange={(e) => handleDateChange(e.target.value, e.currentTarget)}
                       className="w-full min-w-0 px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm"
@@ -385,7 +475,7 @@ export function FinalCtaInquiry() {
                     {/* Date Status Banner */}
                     {dateStatus === "available" && (
                       <div className="mt-2 p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                         <span>
                           Great news! Our lead crew is currently available on this date. Lock your slot early.
                         </span>
@@ -393,7 +483,7 @@ export function FinalCtaInquiry() {
                     )}
                     {dateStatus === "booked" && (
                       <div className="mt-2 p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                        <AlertCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                         <span>
                           This date is an auspicious Muhurat with limited remaining slots. Please inquire via WhatsApp immediately.
                         </span>
@@ -403,15 +493,21 @@ export function FinalCtaInquiry() {
 
                   {/* Message / Notes */}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5">
+                    <label
+                      htmlFor="inquiry-message"
+                      className="block text-[11px] uppercase tracking-wider font-sans font-semibold text-studio-cream mb-1.5"
+                    >
                       Special Notes / Ritual Details
                     </label>
                     <textarea
+                      id="inquiry-message"
+                      name="message"
+                      autoComplete="off"
                       rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your wedding ceremonies, expected guests, or special requirements..."
-                      className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm placeholder:text-studio-ivoryMuted/40"
+                      className="w-full px-4 py-2.5 rounded-xl bg-studio-surface border border-studio-border focus:border-studio-gold focus:outline-none text-studio-ivory text-sm placeholder:text-studio-ivoryMuted/65"
                     />
                   </div>
 

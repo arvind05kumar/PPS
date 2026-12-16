@@ -49,7 +49,7 @@ export function Navbar() {
 
   const navLinks: { href: string; label: string; subtitle: string; badge?: string }[] = [
     { href: "/", label: "Home", subtitle: "Showcase & Featured Work" },
-    { href: "/studio", label: "Services", subtitle: "Photography, Films, Framing & Cafe" },
+    { href: "/studio", label: "Services", subtitle: "Weddings, Candid, Pre-Wedding & 4K Films" },
     { href: "/gallery", label: "Gallery", subtitle: "Weddings, Birthdays & Concerts" },
     { href: "/about", label: "About Us", subtitle: "Story, Owner & Testimonials" },
     { href: "/contact", label: "Contact", subtitle: "Date Check & Studio Map" },
@@ -109,9 +109,10 @@ export function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Reach us on WhatsApp"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-studio-gold to-studio-cream text-studio-dark font-sans text-[11px] font-semibold uppercase tracking-wider hover:shadow-[0_0_16px_rgba(201,162,75,0.45)] transition-all duration-200 whitespace-nowrap"
               >
-                <Sparkles className="w-3 h-3" />
+                <Sparkles className="w-3 h-3" aria-hidden="true" />
                 <span>Reach Us</span>
               </a>
             </div>
@@ -122,9 +123,10 @@ export function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Reach us on WhatsApp"
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-studio-gold to-studio-cream text-studio-dark font-sans text-[10px] font-semibold uppercase tracking-wider shadow-sm whitespace-nowrap"
               >
-                <Sparkles className="w-2.5 h-2.5" />
+                <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
                 <span>Reach Us</span>
               </a>
 
@@ -236,18 +238,20 @@ export function Navbar() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={`tel:${siteConfig.contact.primaryPhone}`}
+                    aria-label={`Call studio on ${siteConfig.contact.primaryPhoneFormatted}`}
                     className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full border border-studio-gold/35 bg-studio-card/70 text-studio-cream text-xs font-sans font-medium tracking-wide hover:border-studio-gold transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-studio-gold" />
+                    <Phone className="w-3.5 h-3.5 text-studio-gold" aria-hidden="true" />
                     <span>Call Studio</span>
                   </a>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Chat with Prasad Studio on WhatsApp"
                     className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full bg-gradient-to-r from-studio-gold to-studio-cream text-studio-dark text-xs font-sans font-semibold tracking-wide hover:brightness-105 transition-all"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" />
+                    <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>WhatsApp</span>
                   </a>
                 </div>

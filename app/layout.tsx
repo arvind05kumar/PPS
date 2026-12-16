@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
+import Script from "next/script";
 import "./globals.css";
-import { siteConfig } from "@/config/site";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { siteConfig, SITE_URL } from "@/config/site";
+import {
+  buildLocalBusinessJsonLd,
+  DEFAULT_SEO_DESCRIPTION,
+  DEFAULT_SEO_TITLE,
+  LOCAL_SEO_KEYWORDS,
+  OG_IMAGE_PATH,
+} from "@/lib/seo";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { FontLoader } from "@/components/providers/FontLoader";
@@ -16,27 +25,12 @@ const ParticlesBackground = dynamic(
 );
 
 export const metadata: Metadata = {
-  title: `${siteConfig.studioName} | ${siteConfig.brandName}, ${siteConfig.locationName}`,
-  description: `${siteConfig.tagline} — Premium Wedding Photography, 4K Cinematic Films, Pre-Wedding Shoots, Matrimonial Portraits, Photo Framing Shop, and Online Cafe Services in ${siteConfig.locationName}, Bhagalpur. Directed by ${siteConfig.owner}.`,
-  keywords: [
-    "Bhaskendra Photography",
-    "Prasad Photo & Video Studio",
-    "Wedding Photographer Bhagalpur",
-    "Badi Khanjarpur Photo Studio",
-    "Matrimonial Photography",
-    "Pre Wedding Shoot Bihar",
-    "Cinematic Wedding Films",
-    "Photo Framing Badi Khanjarpur",
-    "Online Cafe Bhagalpur",
-    "Passport Photo Badi Khanjarpur",
-    "Bhaskendra Prasad",
-  ],
+  title: DEFAULT_SEO_TITLE,
+  description: DEFAULT_SEO_DESCRIPTION,
+  keywords: LOCAL_SEO_KEYWORDS,
   authors: [{ name: siteConfig.owner }],
   creator: siteConfig.owner,
-  metadataBase: new URL("https://bhaskendraphotography.com"),
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: "/images/Prasad%20Studio%20(3).png",
     shortcut: "/images/Prasad%20Studio%20(3).png",
@@ -45,112 +39,40 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://bhaskendraphotography.com",
+    url: SITE_URL,
     siteName: `${siteConfig.studioName} | ${siteConfig.brandName}`,
-    title: `${siteConfig.studioName} | ${siteConfig.brandName}, ${siteConfig.locationName}`,
-    description: `All Types of Photo Work. Royal wedding photography, cinematic 4K video, matrimonial portraits, framing & cyber cafe services in Badi Khanjarpur.`,
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
     images: [
       {
-        url: "/opengraph-image",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.brandName} - Royal Indian Wedding Photography`,
+        alt: "Prasad Studio — Wedding Photographer in Bhagalpur & Bihar",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.studioName} | ${siteConfig.brandName}`,
-    description: `Every Pheras. Every Smile. Every Memory. Cinematic wedding films & photo studio in ${siteConfig.locationName}.`,
-    images: ["/opengraph-image"],
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
-// JSON-LD LocalBusiness Schema
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "PhotographyStudio",
-  name: "Prasad Photo & Video Studio | Bhaskendra Photography",
-  alternateName: "Bhaskendra Photography",
-  founder: {
-    "@type": "Person",
-    name: "Bhaskendra Prasad",
-  },
-  image: "https://bhaskendraphotography.com/opengraph-image",
-  telephone: siteConfig.contact.primaryPhone,
-  email: siteConfig.contact.email,
-  priceRange: "₹₹",
-  sameAs: [siteConfig.contact.instagramUrl],
-  areaServed: ["Badi Khanjarpur", "Bhagalpur", "Bihar"],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: siteConfig.address.line1,
-    addressLocality: siteConfig.address.city,
-    addressRegion: siteConfig.address.state,
-    postalCode: siteConfig.address.pincode,
-    addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 25.2445,
-    longitude: 86.9934,
-  },
-  url: "https://bhaskendraphotography.com",
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "09:00",
-      closes: "21:30",
-    },
-  ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Photo and Video Services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Wedding Photography & Cinematic Film",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Matrimonial Photography",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Photo Framing & Albums",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Online Cafe & Passport Photo Services",
-        },
-      },
-    ],
-  },
-};
+// JSON-LD WebSite + PhotographyStudio LocalBusiness Schema
+const jsonLd = buildLocalBusinessJsonLd();
 
 export default function RootLayout({
   children,
@@ -158,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en-IN" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -169,6 +91,17 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-studio-dark text-studio-ivory font-sans antialiased overflow-x-hidden selection:bg-studio-gold selection:text-studio-dark">
+        {GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}');`}
+            </Script>
+          </>
+        )}
         <IntroPreloader />
         <FontLoader />
         <ThemeProvider>

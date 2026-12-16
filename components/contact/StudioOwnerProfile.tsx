@@ -68,6 +68,7 @@ export function StudioOwnerProfile() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
               <a
                 href={`tel:${siteConfig.contact.primaryPhone}`}
+                aria-label={`Call primary contact ${siteConfig.contact.primaryPhoneFormatted}`}
                 className="p-4 rounded-xl bg-studio-card border border-studio-border hover:border-studio-gold/50 transition-colors flex items-center gap-3"
               >
                 <div className="w-9 h-9 rounded-full bg-studio-gold/15 flex items-center justify-center text-studio-gold flex-shrink-0">
@@ -85,6 +86,7 @@ export function StudioOwnerProfile() {
 
               <a
                 href={`tel:${siteConfig.contact.secondaryPhone}`}
+                aria-label={`Call alternate contact ${siteConfig.contact.secondaryPhoneFormatted}`}
                 className="p-4 rounded-xl bg-studio-card border border-studio-border hover:border-studio-gold/50 transition-colors flex items-center gap-3"
               >
                 <div className="w-9 h-9 rounded-full bg-studio-gold/15 flex items-center justify-center text-studio-gold flex-shrink-0">
@@ -102,6 +104,7 @@ export function StudioOwnerProfile() {
 
               <a
                 href={`mailto:${siteConfig.contact.email}`}
+                aria-label={`Email ${siteConfig.contact.email}`}
                 className="p-4 rounded-xl bg-studio-card border border-studio-border hover:border-studio-gold/50 transition-colors flex items-center gap-3"
               >
                 <div className="w-9 h-9 rounded-full bg-studio-gold/15 flex items-center justify-center text-studio-gold flex-shrink-0">
@@ -138,9 +141,10 @@ export function StudioOwnerProfile() {
                 href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=Namaste%20Bhaskendra%20ji%2C%20I%20would%20like%20to%20discuss%20a%20booking.`}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Chat with ${siteConfig.owner} on WhatsApp`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-studio-gold via-[#dfbe6f] to-studio-gold text-studio-dark text-xs uppercase font-sans font-semibold tracking-widest hover:brightness-110 transition-all"
               >
-                <MessageSquare className="w-3.5 h-3.5" />
+                <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Chat with {siteConfig.owner}</span>
               </a>
 
@@ -148,9 +152,10 @@ export function StudioOwnerProfile() {
                 href={siteConfig.contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Follow Prasad Studio on Instagram (${siteConfig.contact.instagramHandle})`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-studio-gold/40 bg-studio-surface hover:border-studio-gold text-studio-cream text-xs uppercase font-sans font-semibold tracking-widest transition-all"
               >
-                <Instagram className="w-3.5 h-3.5 text-studio-gold" />
+                <Instagram className="w-3.5 h-3.5 text-studio-gold" aria-hidden="true" />
                 <span>{siteConfig.contact.instagramHandle}</span>
               </a>
             </div>

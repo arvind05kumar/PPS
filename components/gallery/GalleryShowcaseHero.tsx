@@ -53,20 +53,20 @@ function CoverflowCard({
     xPercent = diff * 42;
     scale = 0.86;
     zIndex = 40;
-    opacity = 0.96;
-    brightness = 0.82;
+    opacity = 0.72;
+    brightness = 0.8;
   } else if (absDiff === 2) {
     xPercent = diff * 39;
     scale = 0.73;
     zIndex = 30;
-    opacity = 0.9;
-    brightness = 0.66;
+    opacity = 0.4;
+    brightness = 0.62;
   } else if (absDiff === 3) {
     xPercent = diff * 36.5;
     scale = 0.6;
     zIndex = 20;
-    opacity = 0.84;
-    brightness = 0.5;
+    opacity = 0.14;
+    brightness = 0.45;
   } else {
     xPercent = diff > 0 ? 125 : -125;
     scale = 0.45;
@@ -81,23 +81,32 @@ function CoverflowCard({
       animate={{
         x: `${xPercent}%`,
         scale,
-        opacity,
+        opacity: isWrapJump ? 0 : opacity,
         filter: `brightness(${brightness})`,
       }}
       transition={
         isWrapJump
           ? { duration: 0 }
           : {
-              x: { type: "spring", stiffness: 210, damping: 28, mass: 0.9 },
-              scale: { type: "spring", stiffness: 220, damping: 28 },
-              opacity: { duration: 0.45, ease: "easeOut" },
-              filter: { duration: 0.45, ease: "easeOut" },
+              x: { duration: 0.3, ease: "easeInOut" },
+              scale: { duration: 0.3, ease: "easeInOut" },
+              opacity: { duration: 0.3, ease: "easeInOut" },
+              filter: { duration: 0.3, ease: "easeInOut" },
             }
       }
       style={{ zIndex }}
+      role="button"
+      tabIndex={absDiff <= 3 ? 0 : -1}
+      aria-label={`View ${item.title}${item.location ? ` at ${item.location}` : ""}`}
       onClick={() => onSelectCard(index, isCenter)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelectCard(index, isCenter);
+        }
+      }}
       className={cn(
-        "absolute w-[180px] h-[246px] sm:w-[240px] sm:h-[325px] md:w-[278px] md:h-[372px] lg:w-[310px] lg:h-[416px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer select-none",
+        "absolute w-[180px] h-[246px] sm:w-[240px] sm:h-[325px] md:w-[278px] md:h-[372px] lg:w-[310px] lg:h-[416px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-studio-gold",
         isCenter
           ? "shadow-[0_24px_75px_rgba(0,0,0,0.9)] ring-1 ring-studio-gold/45"
           : "shadow-[0_14px_40px_rgba(0,0,0,0.75)] ring-1 ring-white/10 hover:ring-studio-gold/30",
@@ -111,7 +120,7 @@ function CoverflowCard({
       >
         <Image
           src={item.imageUrl}
-          alt={item.title}
+          alt={`${item.title}${item.location ? ` — ${item.location}` : ""} — Bhagalpur Wedding & Event Photography`}
           fill
           priority={absDiff <= 2}
           sizes="(max-width: 640px) 180px, (max-width: 1024px) 278px, 310px"
@@ -131,9 +140,9 @@ function CoverflowCard({
             <span className="inline-block w-fit px-2 py-0.5 rounded text-[9px] uppercase font-sans tracking-widest bg-studio-gold text-studio-dark font-bold mb-1.5">
               {item.category.replace("-", " ")}
             </span>
-            <h3 className="font-serif text-base sm:text-xl text-studio-ivory leading-tight line-clamp-1">
+            <h2 className="font-serif text-base sm:text-xl text-studio-ivory leading-tight line-clamp-1">
               {item.title}
-            </h3>
+            </h2>
             <div className="mt-1 flex items-center justify-between gap-2 text-[10px] sm:text-xs text-studio-ivoryMuted/90">
               {item.location && (
                 <span className="flex items-center gap-1 truncate">
@@ -169,10 +178,10 @@ export function GalleryShowcaseHero() {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Auto-advance the fanned photo showcase continuously
+  // Auto-advance the fanned photo showcase every 0.5s (with 0.30s fade-in/fade-out)
   useEffect(() => {
     if (activeLightboxId) return;
-    const timer = setInterval(goNext, 2800);
+    const timer = setInterval(goNext, 1000);
     return () => clearInterval(timer);
   }, [goNext, activeLightboxId]);
 
@@ -241,12 +250,14 @@ export function GalleryShowcaseHero() {
           </p>
         </motion.div>
 
-        {/* Auto-Moving 3D Stepped Coverflow Stage */}
+        {/* Auto-Moving 3D Stepped Coverflow Stage with Edge Fade-In / Fade-Out */}
         <div
           className="relative w-full h-[270px] sm:h-[350px] md:h-[400px] lg:h-[450px] flex items-center justify-center overflow-hidden"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 lg:w-36 z-40 bg-gradient-to-r from-studio-dark via-studio-dark/70 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 lg:w-36 z-40 bg-gradient-to-l from-studio-dark via-studio-dark/70 to-transparent" />
           {currentDiffs.map(({ item, idx, diff, isWrapJump }) => (
             <CoverflowCard
               key={item.id}

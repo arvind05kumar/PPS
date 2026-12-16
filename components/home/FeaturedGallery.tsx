@@ -51,7 +51,7 @@ export function FeaturedGallery() {
             Moments Frozen in Sacred Radiance
           </h2>
           <p className="text-sm sm:text-base text-studio-ivoryMuted font-light leading-relaxed">
-            Explore our curated collection of intimate rituals, joyous Baraats, delicate Haldi ceremonies, and timeless matrimonial portraits.
+            Explore candid wedding photography in Bhagalpur, engagement ceremonies, joyous Baraats, Haldi rituals, and timeless celebrations across Bihar.
           </p>
         </div>
 
@@ -106,13 +106,22 @@ export function FeaturedGallery() {
               {[...repeatedSet, ...repeatedSet].map((item, idx) => (
                 <div
                   key={`${item.id}-${idx}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${item.title} (${item.location})`}
                   onClick={() => setActiveLightboxId(item.id)}
-                  className="group relative flex-shrink-0 w-[185px] sm:w-[260px] lg:w-[310px] mr-4 sm:mr-7 cursor-pointer rounded-2xl overflow-hidden bg-studio-card border border-studio-border hover:border-studio-gold/60 transition-all duration-500 shadow-xl"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveLightboxId(item.id);
+                    }
+                  }}
+                  className="group relative flex-shrink-0 w-[185px] sm:w-[260px] lg:w-[310px] mr-4 sm:mr-7 cursor-pointer rounded-2xl overflow-hidden bg-studio-card border border-studio-border hover:border-studio-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-studio-gold transition-all duration-500 shadow-xl"
                 >
                   <ImageProtectionWrapper className="relative w-full aspect-[4/5] sm:aspect-[3/4] overflow-hidden">
                     <Image
                       src={item.imageUrl}
-                      alt={item.title}
+                      alt={`${item.title} — ${item.location}, Bhagalpur Wedding Photography`}
                       fill
                       sizes="(max-width: 640px) 185px, (max-width: 1024px) 260px, 310px"
                       className="object-cover filter contrast-[1.05] brightness-95 group-hover:scale-110 transition-transform duration-700 ease-out"

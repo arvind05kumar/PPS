@@ -40,7 +40,7 @@ export function StudioHero() {
             </p>
 
             <p className="text-sm sm:text-base text-studio-ivoryMuted font-light leading-relaxed max-w-2xl">
-              {`Founded and directed by ${siteConfig.owner}, our Badi Khanjarpur studio is a one-stop sanctuary for world-class wedding cinematography, portrait photography, custom Italian framing, fine-art printing, and everyday digital cyber-cafe utility services.`}
+              {`Founded and directed by ${siteConfig.owner} in Badi Khanjarpur, Bhagalpur — specializing in candid wedding photography, pre-wedding shoots, engagement photography, 4K wedding cinematography, and event coverage across Bihar.`}
             </p>
 
             {/* Quick stats / highlights */}

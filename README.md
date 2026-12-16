@@ -126,10 +126,10 @@ bookedDates: [
 
 ---
 
-## 🏷️ Connecting a Custom Domain (e.g. `bhaskendraphotography.com`)
+## 🏷️ Connecting a Custom Domain (e.g. `prasadstudios.in`)
 
 1. Open your project on Vercel Dashboard → **Settings** → **Domains**.
-2. Type your domain name (e.g. `bhaskendraphotography.com` or `prasadphotostudio.com`) and click **Add**.
+2. Type your domain name (e.g. `prasadstudios.in`) and click **Add**.
 3. In your domain registrar (GoDaddy, Namecheap, Hostinger, etc.):
    - Add an **A Record** pointing `@` to `76.76.21.21`
    - Add a **CNAME Record** pointing `www` to `cname.vercel-dns.com`
